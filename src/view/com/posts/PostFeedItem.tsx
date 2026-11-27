@@ -298,7 +298,6 @@ let FeedItemInner = ({
     styles.outer,
     ...(isDropCard
       ? [
-          t.atoms.bg_contrast_25,
           {
             borderColor: pal.colors.border,
             borderWidth: StyleSheet.hairlineWidth,

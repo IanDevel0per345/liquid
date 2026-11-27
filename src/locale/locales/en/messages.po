@@ -746,7 +746,7 @@ msgctxt "Displayed when there are more than 20 requests to join a group chat"
 msgid "{JOIN_REQUESTS_THRESHOLD}+ new join requests"
 msgstr "{JOIN_REQUESTS_THRESHOLD}+ new join requests"
 
-#. Number of users (always at least 50) who have joined Bluesky using a specific Starter Pack
+#. Number of users (always at least 50) who have joined Liquid using a specific Starter Pack
 #: src/components/StarterPack/StarterPackCard.tsx:80
 msgid "{joinedAllTimeCount, plural, other {# users have}} joined!"
 msgstr ""
@@ -952,21 +952,21 @@ msgstr "{policyLabel} – {duration}"
 msgid "{policyLabel} – {duration}, now expired"
 msgstr "{policyLabel} – {duration}, now expired"
 
-#: src/components/dialogs/NewskieDialog/utils.ts:49
-msgid "{profileName} joined Bluesky {timeAgoString} ago"
-msgstr ""
+#: src/components/dialogs/NewskieDialog/utils.ts:47
+msgid "{profileName} joined Liquid {timeAgoString} ago"
+msgstr "{profileName} joined Liquid {timeAgoString} ago"
 
 #: src/components/dialogs/NewskieDialog/utils.ts:32
-msgid "{profileName} joined Bluesky just now"
-msgstr "{profileName} joined Bluesky just now"
+msgid "{profileName} joined Liquid just now"
+msgstr "{profileName} joined Liquid just now"
 
-#: src/components/dialogs/NewskieDialog/utils.ts:47
-msgid "{profileName} joined Bluesky using a Starter Pack {timeAgoString} ago"
-msgstr "{profileName} joined Bluesky using a Starter Pack {timeAgoString} ago"
+#: src/components/dialogs/NewskieDialog/utils.ts:45
+msgid "{profileName} joined Liquid using a Starter Pack {timeAgoString} ago"
+msgstr "{profileName} joined Liquid using a Starter Pack {timeAgoString} ago"
 
 #: src/components/dialogs/NewskieDialog/utils.ts:31
-msgid "{profileName} joined Bluesky using a Starter Pack just now"
-msgstr "{profileName} joined Bluesky using a Starter Pack just now"
+msgid "{profileName} joined Liquid using a Starter Pack just now"
+msgstr "{profileName} joined Liquid using a Starter Pack just now"
 
 #. The trending topic rank, i.e. "1. March Madness", "2. The Bachelor"
 #. The trending topic rank, i.e. "1. March Madness", "2. The Bachelor"
@@ -1720,7 +1720,7 @@ msgstr "Add filter"
 msgid "Add group chat members"
 msgstr "Add group chat members"
 
-#: src/view/com/feeds/ComposerPrompt.tsx:246
+#: src/view/com/feeds/ComposerPrompt.tsx:245
 msgid "Add image"
 msgstr ""
 
@@ -2168,10 +2168,13 @@ msgstr ""
 msgid "An error occurred. {0}"
 msgstr ""
 
-#: src/components/contacts/components/HeroImage.tsx:28
 #: src/components/dialogs/nuxs/FindContactsAnnouncement.tsx:79
 msgid "An illustration depicting user avatars flowing from a contact book into the Bluesky app"
 msgstr ""
+
+#: src/components/contacts/components/HeroImage.tsx:28
+msgid "An illustration depicting user avatars flowing from a contact book into the Liquid app"
+msgstr "An illustration depicting user avatars flowing from a contact book into the Liquid app"
 
 #: src/screens/Onboarding/StepFinished/ValuePropositionPager.shared.tsx:45
 msgid "An illustration of several Bluesky posts alongside repost, like, and comment icons"
@@ -2919,10 +2922,6 @@ msgctxt "Name of app icon variant"
 msgid "Bluesky Classic™"
 msgstr ""
 
-#: src/components/contacts/screens/GetContacts.tsx:237
-msgid "Bluesky helps friends find each other by creating an encoded digital fingerprint, called a \"hash\", and then looking for matching hashes."
-msgstr ""
-
 #: src/components/dialogs/ServerInput.tsx:214
 #: src/screens/Login/components/HostingProviderDialog.tsx:236
 msgid "Bluesky is an open network where you can choose your hosting provider. If you're a developer, you can host your own server."
@@ -2932,20 +2931,12 @@ msgstr ""
 msgid "Bluesky is an open network where you can choose your own provider. If you're new here, we recommend sticking with the default Bluesky Social option."
 msgstr ""
 
-#: src/components/ProgressGuide/List.tsx:115
-msgid "Bluesky is better with friends!"
-msgstr ""
-
 #: src/screens/Onboarding/StepFindContactsIntro/index.tsx:43
 msgid "Bluesky is more fun with friends"
 msgstr ""
 
 #: src/components/dialogs/nuxs/FindContactsAnnouncement.tsx:108
 msgid "Bluesky is more fun with friends! Import your contacts to see who’s already here."
-msgstr ""
-
-#: src/components/contacts/screens/ViewMatches.tsx:323
-msgid "Bluesky is more fun with friends. Do you want to invite some of yours? <0/>"
 msgstr ""
 
 #: src/screens/Atmosphere/components/AtmosphereNux.tsx:106
@@ -2967,10 +2958,6 @@ msgstr ""
 
 #: src/screens/Settings/FindContactsSettings.tsx:582
 msgid "Bluesky stores your contacts as encoded data. Removing your contacts will immediately delete this data."
-msgstr ""
-
-#: src/components/StarterPack/ProfileStarterPacks.tsx:338
-msgid "Bluesky will choose a set of recommended accounts from people in your network."
 msgstr ""
 
 #: src/screens/Settings/components/PwiOptOut.tsx:102
@@ -5178,8 +5165,8 @@ msgid "Drop to add images"
 msgstr ""
 
 #: src/components/ageAssurance/useAgeAssuranceCopy.ts:20
-msgid "Due to laws in your region, certain features on Bluesky are currently restricted until you're able to verify you're an adult."
-msgstr ""
+msgid "Due to laws in your region, certain features on Liquid are currently restricted until you're able to verify you're an adult."
+msgstr "Due to laws in your region, certain features on Liquid are currently restricted until you're able to verify you're an adult."
 
 #: src/components/dialogs/MutedWords.tsx:164
 msgid "Duration:"
@@ -6226,7 +6213,7 @@ msgstr "Feed “{0}”"
 #. placeholder {0}: sanitizeHandle(feed.creatorHandle, '@')
 #. placeholder {0}: sanitizeHandle(view.creator.handle, '@')
 #: src/components/FeedCard.tsx:174
-#: src/state/queries/feed.ts:122
+#: src/state/queries/feed.ts:127
 #: src/view/com/feeds/FeedSourceCard.tsx:149
 msgid "Feed by {0}"
 msgstr ""
@@ -6291,10 +6278,6 @@ msgstr ""
 #: src/view/shell/Drawer.tsx:760
 msgid "Feeds"
 msgstr ""
-
-#: src/view/com/home/HomeHeader.tsx:37
-msgid "Feeds ✨"
-msgstr "Feeds ✨"
 
 #. Description of a feature flag (Feed rendering improvements)
 #: src/analytics/features/index.ts:156
@@ -6464,8 +6447,6 @@ msgctxt "Name of app icon variant"
 msgid "Flat White"
 msgstr ""
 
-#: src/view/com/home/HomeHeaderLayout.web.tsx:65
-#: src/view/com/home/HomeHeaderLayoutMobile.tsx:105
 #: src/view/shell/desktop/LeftNav.tsx:729
 #: src/view/shell/Drawer.tsx:652
 msgid "Flow"
@@ -6623,7 +6604,7 @@ msgstr ""
 msgid "Following"
 msgstr ""
 
-#: src/lib/strings/feed-names.ts:13
+#: src/lib/strings/feed-names.ts:17
 #: src/screens/SavedFeeds.tsx:658
 #: src/view/screens/Feeds.tsx:597
 msgctxt "feed-name"
@@ -6702,7 +6683,7 @@ msgstr ""
 msgid "For the best experience, we recommend using the theme font."
 msgstr ""
 
-#: src/lib/strings/feed-names.ts:16
+#: src/lib/strings/feed-names.ts:20
 msgctxt "feed-name"
 msgid "For you"
 msgstr "For you"
@@ -7248,8 +7229,8 @@ msgid "he/him"
 msgstr "he/him"
 
 #: src/components/contacts/screens/PhoneInput.tsx:290
-msgid "Held by Bluesky for 7 days to prevent abuse, then deleted"
-msgstr ""
+msgid "Held by Liquid for 7 days to prevent abuse, then deleted"
+msgstr "Held by Liquid for 7 days to prevent abuse, then deleted"
 
 #: src/screens/Settings/Settings.tsx:277
 #: src/screens/Settings/Settings.tsx:281
@@ -7459,8 +7440,8 @@ msgid "Hosting provider: {0}"
 msgstr "Hosting provider: {0}"
 
 #: src/screens/Login/LoginForm.tsx:595
-msgid "Hosting provider: Bluesky"
-msgstr "Hosting provider: Bluesky"
+msgid "Hosting provider: Liquid"
+msgstr "Hosting provider: Liquid"
 
 #: src/components/contacts/components/InviteInfo.tsx:54
 msgid "How it works:"
@@ -7480,8 +7461,8 @@ msgid "Human trafficking"
 msgstr ""
 
 #: src/components/contacts/screens/GetContacts.tsx:269
-msgid "I consent to Bluesky using my contacts for mutual friend discovery and to retain hashed data for matching until I opt out."
-msgstr ""
+msgid "I consent to Liquid using my contacts for mutual friend discovery and to retain hashed data for matching until I opt out."
+msgstr "I consent to Liquid using my contacts for mutual friend discovery and to retain hashed data for matching until I opt out."
 
 #: src/screens/Settings/components/DisableEmail2FADialog.tsx:142
 #: src/screens/Settings/components/DisableEmail2FADialog.tsx:145
@@ -7499,8 +7480,8 @@ msgstr ""
 
 #. placeholder {0}: currentAccount.handle
 #: src/components/contacts/screens/ViewMatches.tsx:586
-msgid "I'm on Bluesky as {0} - come find me! https://bsky.app/download"
-msgstr ""
+msgid "I'm on Liquid as {0} - come find me! https://liquid-ian05519375s-projects.vercel.app"
+msgstr "I'm on Liquid as {0} - come find me! https://liquid-ian05519375s-projects.vercel.app"
 
 #: src/components/Lightbox/Lightbox.web.tsx:252
 msgid "If alt text is long, toggles alt text expanded state"
@@ -7858,8 +7839,8 @@ msgid "Invite"
 msgstr ""
 
 #: src/components/contacts/screens/ViewMatches.tsx:575
-msgid "Invite {name} to join Bluesky"
-msgstr ""
+msgid "Invite {name} to join Liquid"
+msgstr "Invite {name} to join Liquid"
 
 #: src/screens/Signup/StepInfo/index.tsx:207
 msgid "Invite code"
@@ -8243,8 +8224,8 @@ msgstr "Leave this group chat"
 
 #: src/components/dialogs/LinkWarning.tsx:83
 #: src/components/dialogs/LinkWarning.tsx:91
-msgid "Leaving Bluesky"
-msgstr ""
+msgid "Leaving Liquid"
+msgstr "Leaving Liquid"
 
 #: src/screens/Messages/ConversationSettings/prompts.tsx:145
 msgid "Leaving this chat will lock it permanently and you won’t be able to rejoin."
@@ -8418,6 +8399,22 @@ msgstr "Links show as buttons under your bio. Links to support sites like Ko-fi 
 #: src/features/profileLinks/components/SupportedSitesDialog.tsx:45
 msgid "Links to these sites show as a green support button."
 msgstr "Links to these sites show as a green support button."
+
+#: src/components/contacts/screens/GetContacts.tsx:237
+msgid "Liquid helps friends find each other by creating an encoded digital fingerprint, called a \"hash\", and then looking for matching hashes."
+msgstr "Liquid helps friends find each other by creating an encoded digital fingerprint, called a \"hash\", and then looking for matching hashes."
+
+#: src/components/ProgressGuide/List.tsx:115
+msgid "Liquid is better with friends!"
+msgstr "Liquid is better with friends!"
+
+#: src/components/contacts/screens/ViewMatches.tsx:323
+msgid "Liquid is more fun with friends. Do you want to invite some of yours? <0/>"
+msgstr "Liquid is more fun with friends. Do you want to invite some of yours? <0/>"
+
+#: src/components/StarterPack/ProfileStarterPacks.tsx:338
+msgid "Liquid will choose a set of recommended accounts from people in your network."
+msgstr "Liquid will choose a set of recommended accounts from people in your network."
 
 #: src/Navigation.tsx:304
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/ListSubjectPreview.tsx:50
@@ -8616,11 +8613,11 @@ msgid "Load new notifications"
 msgstr ""
 
 #: src/components/NewPostsPill/index.tsx:168
-#: src/features/followingV2/home/FeedPage.tsx:181
+#: src/features/followingV2/home/FeedPage.tsx:188
 #: src/screens/CustomFeed/index.tsx:208
 #: src/screens/Profile/Sections/Feed.tsx:121
 #: src/screens/ProfileList/FeedSection.tsx:113
-#: src/view/com/feeds/FeedPage.tsx:180
+#: src/view/com/feeds/FeedPage.tsx:187
 msgid "Load new posts"
 msgstr ""
 
@@ -9370,7 +9367,7 @@ msgstr "New chat with {0} and {1}"
 msgid "New chat with {0}, {1}, and {memberCount, plural, one {{memberCount} more} other {{memberCount} more}}."
 msgstr "New chat with {0}, {1}, and {memberCount, plural, one {{memberCount} more} other {{memberCount} more}}."
 
-#: src/features/followingV2/home/FeedPage.tsx:192
+#: src/features/followingV2/home/FeedPage.tsx:199
 #: src/view/shell/desktop/LeftNav.tsx:661
 msgctxt "action"
 msgid "New Drop"
@@ -9449,7 +9446,7 @@ msgid "New post"
 msgstr ""
 
 #: src/screens/Notifications/index.tsx:84
-#: src/view/com/feeds/FeedPage.tsx:191
+#: src/view/com/feeds/FeedPage.tsx:198
 msgctxt "action"
 msgid "New post"
 msgstr ""
@@ -9491,8 +9488,8 @@ msgid "New Starter Pack"
 msgstr "New Starter Pack"
 
 #: src/screens/Login/LoginForm.tsx:546
-msgid "New to Bluesky? <0>Sign up</0>"
-msgstr "New to Bluesky? <0>Sign up</0>"
+msgid "New to Liquid? <0>Sign up</0>"
+msgstr "New to Liquid? <0>Sign up</0>"
 
 #: src/components/dialogs/NewskieDialog/index.tsx:100
 msgid "New user info dialog"
@@ -10173,7 +10170,7 @@ msgstr "Open advanced search options"
 msgid "Open avatar creator"
 msgstr ""
 
-#: src/view/com/feeds/ComposerPrompt.tsx:224
+#: src/view/com/feeds/ComposerPrompt.tsx:223
 msgid "Open camera"
 msgstr ""
 
@@ -10398,7 +10395,7 @@ msgstr ""
 msgid "Opens composer"
 msgstr ""
 
-#: src/view/com/feeds/ComposerPrompt.tsx:225
+#: src/view/com/feeds/ComposerPrompt.tsx:224
 msgid "Opens device camera"
 msgstr ""
 
@@ -10427,7 +10424,7 @@ msgstr "Opens full image"
 msgid "Opens helpdesk in browser"
 msgstr ""
 
-#: src/view/com/feeds/ComposerPrompt.tsx:247
+#: src/view/com/feeds/ComposerPrompt.tsx:246
 msgid "Opens image picker"
 msgstr ""
 
@@ -11115,8 +11112,8 @@ msgstr ""
 #. Prefilled subject line when sharing a post to email or Reddit
 #. placeholder {0}: postAuthor.handle
 #: src/components/PostControls/ShareMenu/ShareSheetItems.tsx:63
-msgid "Post by @{0} on Bluesky"
-msgstr "Post by @{0} on Bluesky"
+msgid "Post by @{0} on Liquid"
+msgstr "Post by @{0} on Liquid"
 
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:203
 msgctxt "toast"
@@ -11645,6 +11642,11 @@ msgstr "Recommended by <0>{name}</0> +{others}"
 #: src/screens/Messages/components/MessageListError.tsx:19
 msgid "Reconnect"
 msgstr ""
+
+#: src/lib/strings/feed-names.ts:23
+msgctxt "feed-name"
+msgid "Reels"
+msgstr "Reels"
 
 #. Pill on the notifications list, shown when there are new notifications to load.
 #: src/screens/Notifications/components/RefreshPill.tsx:101
@@ -13333,7 +13335,7 @@ msgid "Share"
 msgstr ""
 
 #: src/view/com/composer/Composer.tsx:1682
-#: src/view/com/feeds/ComposerPrompt.tsx:215
+#: src/view/com/feeds/ComposerPrompt.tsx:214
 msgid "Share a drop..."
 msgstr "Share a drop..."
 
@@ -13701,8 +13703,8 @@ msgid "Sign in to account that is not listed"
 msgstr ""
 
 #: src/components/dialogs/Signin.tsx:47
-msgid "Sign in to Bluesky or create a new account"
-msgstr ""
+msgid "Sign in to Liquid or create a new account"
+msgstr "Sign in to Liquid or create a new account"
 
 #: src/screens/Messages/JoinRequest.tsx:219
 msgid "Sign in to request access to this group chat."
@@ -14368,8 +14370,8 @@ msgid "Tall card"
 msgstr "Tall card"
 
 #: src/components/dialogs/DeviceLocationRequestDialog.tsx:110
-msgid "Tap below to allow Bluesky to access your approximate location via GPS. We will then use that data to more accurately determine the content and features available in your region."
-msgstr "Tap below to allow Bluesky to access your approximate location via GPS. We will then use that data to more accurately determine the content and features available in your region."
+msgid "Tap below to allow Liquid to access your approximate location via GPS. We will then use that data to more accurately determine the content and features available in your region."
+msgstr "Tap below to allow Liquid to access your approximate location via GPS. We will then use that data to more accurately determine the content and features available in your region."
 
 #: src/components/dms/MessageItem.tsx:697
 msgid "Tap for details"
@@ -14392,8 +14394,8 @@ msgid "Tap here to update your location with GPS."
 msgstr "Tap here to update your location with GPS."
 
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:165
-msgid "Tap to acknowledge that you understand and agree to these updates and continue using Bluesky"
-msgstr ""
+msgid "Tap to acknowledge that you understand and agree to these updates and continue using Liquid"
+msgstr "Tap to acknowledge that you understand and agree to these updates and continue using Liquid"
 
 #: src/components/ContextMenu/Backdrop.ios.tsx:54
 #: src/components/ContextMenu/Backdrop.ios.tsx:80
@@ -14813,9 +14815,9 @@ msgstr ""
 msgid "There was an issue fetching notifications. Tap here to try again."
 msgstr ""
 
-#: src/features/followingV2/home/PostFeed.tsx:1104
+#: src/features/followingV2/home/PostFeed.tsx:1123
 #: src/screens/Search/Explore.tsx:1052
-#: src/view/com/posts/PostFeed.tsx:830
+#: src/view/com/posts/PostFeed.tsx:849
 msgid "There was an issue fetching posts. Tap here to try again."
 msgstr ""
 
@@ -15801,12 +15803,12 @@ msgid "Unfortunately, none of your subscribed labelers supports this report type
 msgstr ""
 
 #: src/ageAssurance/components/NoAccessScreen.tsx:267
-msgid "Unfortunately, the birthdate you have saved to your profile makes you too young to access Bluesky."
-msgstr ""
+msgid "Unfortunately, the birthdate you have saved to your profile makes you too young to access Liquid."
+msgstr "Unfortunately, the birthdate you have saved to your profile makes you too young to access Liquid."
 
 #: src/ageAssurance/components/NoAccessScreen.tsx:251
-msgid "Unfortunately, your declared age indicates that you are not old enough to access Bluesky in your region."
-msgstr ""
+msgid "Unfortunately, your declared age indicates that you are not old enough to access Liquid in your region."
+msgstr "Unfortunately, your declared age indicates that you are not old enough to access Liquid in your region."
 
 #: src/screens/ModerationInbox/Report.tsx:184
 msgid "Unknown report reason"
@@ -16106,8 +16108,8 @@ msgid "Use this to sign in to the other app along with your handle."
 msgstr ""
 
 #: src/components/ageAssurance/AgeAssuranceInitDialog.tsx:287
-msgid "Use your account email address, or another real email address you control, in case KWS or Bluesky needs to contact you."
-msgstr ""
+msgid "Use your account email address, or another real email address you control, in case KWS or Liquid needs to contact you."
+msgstr "Use your account email address, or another real email address you control, in case KWS or Liquid needs to contact you."
 
 #: src/view/screens/Profile.tsx:447
 msgid "user"
@@ -16151,7 +16153,7 @@ msgid "User list by {0}"
 msgstr ""
 
 #. placeholder {0}: sanitizeHandle(view.creator.handle, '@')
-#: src/state/queries/feed.ts:168
+#: src/state/queries/feed.ts:173
 msgid "User List by {0}"
 msgstr ""
 
@@ -16632,8 +16634,8 @@ msgstr ""
 msgid "View your default post interaction settings"
 msgstr ""
 
-#: src/view/com/home/HomeHeaderLayout.web.tsx:72
-#: src/view/com/home/HomeHeaderLayoutMobile.tsx:117
+#: src/view/com/home/HomeHeaderLayout.web.tsx:59
+#: src/view/com/home/HomeHeaderLayoutMobile.tsx:104
 msgid "View your feeds and explore more"
 msgstr ""
 
@@ -16784,8 +16786,8 @@ msgid "We estimate {estimatedTime} until your account is ready."
 msgstr ""
 
 #: src/components/ageAssurance/AgeAssuranceInitDialog.tsx:206
-msgid "We have partnered with <0>KWS</0> to handle age verification. When you click \"Begin\" below, KWS will email you instructions to complete the verification process. If your email address has already been used to verify your age for another game or service that uses KWS, you won’t need to do it again. When you’re done, you'll be brought back to continue using Bluesky."
-msgstr ""
+msgid "We have partnered with <0>KWS</0> to handle age verification. When you click \"Begin\" below, KWS will email you instructions to complete the verification process. If your email address has already been used to verify your age for another game or service that uses KWS, you won’t need to do it again. When you’re done, you'll be brought back to continue using Liquid."
+msgstr "We have partnered with <0>KWS</0> to handle age verification. When you click \"Begin\" below, KWS will email you instructions to complete the verification process. If your email address has already been used to verify your age for another game or service that uses KWS, you won’t need to do it again. When you’re done, you'll be brought back to continue using Liquid."
 
 #. placeholder {0}: currentAccount?.email
 #: src/components/intents/VerifyEmailIntentDialog.tsx:104
@@ -17235,8 +17237,8 @@ msgid "You are a trusted verifier"
 msgstr ""
 
 #: src/ageAssurance/components/NoAccessScreen.tsx:177
-msgid "You are accessing Bluesky from a region that legally requires us to verify your age before allowing you to access the app."
-msgstr ""
+msgid "You are accessing Liquid from a region that legally requires us to verify your age before allowing you to access the app."
+msgstr "You are accessing Liquid from a region that legally requires us to verify your age before allowing you to access the app."
 
 #. placeholder {0}: sanitizeHandle(profile.handle, '@')
 #: src/components/dms/MessageItem.tsx:735
@@ -17261,8 +17263,8 @@ msgstr ""
 
 #: src/ageAssurance/components/NoAccessScreen.tsx:404
 #: src/components/ageAssurance/AgeAssuranceAccountCard.tsx:125
-msgid "You are currently unable to access Bluesky's Age Assurance flow. Please <0>contact our moderation team</0> if you believe this is an error."
-msgstr ""
+msgid "You are currently unable to access Liquid's Age Assurance flow. Please <0>contact our moderation team</0> if you believe this is an error."
+msgstr "You are currently unable to access Liquid's Age Assurance flow. Please <0>contact our moderation team</0> if you believe this is an error."
 
 #: src/screens/SignupQueued.tsx:175
 msgid "You are in line."
@@ -17448,8 +17450,8 @@ msgid "You have blocked this user. You cannot view their content."
 msgstr ""
 
 #: src/components/ageAssurance/useAgeAssuranceCopy.ts:17
-msgid "You have completed the Age Assurance process, but based on the results, we cannot be sure that you are 18 years of age or older. Due to laws in your region, certain features on Bluesky must remain restricted until you're able to verify you're an adult."
-msgstr ""
+msgid "You have completed the Age Assurance process, but based on the results, we cannot be sure that you are 18 years of age or older. Due to laws in your region, certain features on Liquid must remain restricted until you're able to verify you're an adult."
+msgstr "You have completed the Age Assurance process, but based on the results, we cannot be sure that you are 18 years of age or older. Due to laws in your region, certain features on Liquid must remain restricted until you're able to verify you're an adult."
 
 #: src/screens/Login/SetNewPasswordForm.tsx:49
 #: src/screens/Settings/components/ChangePasswordDialog.tsx:110
@@ -17544,21 +17546,21 @@ msgstr ""
 msgid "You initiated this flow already, {0} ago. It may take up to 5 minutes for emails to reach your inbox. Please consider waiting a few minutes before trying again."
 msgstr ""
 
-#: src/components/dialogs/NewskieDialog/utils.ts:42
-msgid "You joined Bluesky {timeAgoString} ago"
-msgstr ""
+#: src/components/dialogs/NewskieDialog/utils.ts:40
+msgid "You joined Liquid {timeAgoString} ago"
+msgstr "You joined Liquid {timeAgoString} ago"
 
 #: src/components/dialogs/NewskieDialog/utils.ts:27
-msgid "You joined Bluesky just now"
-msgstr "You joined Bluesky just now"
+msgid "You joined Liquid just now"
+msgstr "You joined Liquid just now"
 
-#: src/components/dialogs/NewskieDialog/utils.ts:40
-msgid "You joined Bluesky using a Starter Pack {timeAgoString} ago"
-msgstr "You joined Bluesky using a Starter Pack {timeAgoString} ago"
+#: src/components/dialogs/NewskieDialog/utils.ts:39
+msgid "You joined Liquid using a Starter Pack {timeAgoString} ago"
+msgstr "You joined Liquid using a Starter Pack {timeAgoString} ago"
 
 #: src/components/dialogs/NewskieDialog/utils.ts:26
-msgid "You joined Bluesky using a Starter Pack just now"
-msgstr "You joined Bluesky using a Starter Pack just now"
+msgid "You joined Liquid using a Starter Pack just now"
+msgstr "You joined Liquid using a Starter Pack just now"
 
 #: src/components/moderation/LabelsOnMeDialog.tsx:83
 msgid "You may appeal non-self labels if you feel they were placed in error."
@@ -17708,8 +17710,8 @@ msgid "You'll follow these people right away"
 msgstr ""
 
 #: src/components/contacts/screens/GetContacts.tsx:316
-msgid "You'll need to go to the System Settings for Bluesky and give permission if you want to use this feature."
-msgstr ""
+msgid "You'll need to go to the System Settings for Liquid and give permission if you want to use this feature."
+msgstr "You'll need to go to the System Settings for Liquid and give permission if you want to use this feature."
 
 #. placeholder {0}: sanitizeHandle(profile.handle, '@')
 #: src/components/activity-notifications/SubscribeProfileDialog.tsx:169

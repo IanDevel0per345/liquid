@@ -272,6 +272,7 @@ let PostFeed = ({
   savedFeedConfig,
   initialNumToRender: initialNumToRenderOverride,
   isVideoFeed = false,
+  videoOnly = false,
   ref,
 }: {
   feed: FeedDescriptor
@@ -302,6 +303,10 @@ let PostFeed = ({
   savedFeedConfig?: app.bsky.actor.defs.SavedFeed
   initialNumToRender?: number
   isVideoFeed?: boolean
+  /**
+   * Liquid Reels: only render posts whose root post has a video embed.
+   */
+  videoOnly?: boolean
   lastFetchDate?: () => number
   ref?: React.Ref<PostFeedRef>
 }): React.ReactNode => {
@@ -738,6 +743,19 @@ let PostFeed = ({
             for (const slice of page.slices) {
               sliceIndex++
 
+              // Liquid Reels: skip slices whose root post has no video.
+              if (videoOnly) {
+                const rootItem = slice.items.find(
+                  item => item.uri === slice.feedPostUri,
+                )
+                if (
+                  !rootItem ||
+                  !bsky.isType(app.bsky.embed.video.view, rootItem.post.embed)
+                ) {
+                  continue
+                }
+              }
+
               if (hasSession) {
                 if (feedKind === 'discover') {
                   if (sliceIndex === 0) {
@@ -963,6 +981,7 @@ let PostFeed = ({
     trendingVideoDisabled,
     gtMobile,
     isVideoFeed,
+    videoOnly,
     areVideoFeedsEnabled,
     hasPressedShowLessUris,
     ageAssuranceBannerState,

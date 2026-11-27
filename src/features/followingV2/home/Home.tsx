@@ -11,6 +11,7 @@ import {
   DISCOVER_FEED_URI,
   PROD_DEFAULT_FEED,
   TIMELINE_SAVED_FEED,
+  VIDEO_FEED_URI,
 } from '#/lib/constants'
 import {useNonReactiveCallback} from '#/lib/hooks/useNonReactiveCallback'
 import {useOTAUpdates} from '#/lib/hooks/useOTAUpdates'
@@ -23,6 +24,7 @@ import {
 import {getLocalizedFeedName} from '#/lib/strings/feed-names'
 import {emitSoftReset} from '#/state/events'
 import {
+  REELS_FEED_INFO,
   type SavedFeedSourceInfo,
   usePinnedFeedsInfos,
 } from '#/state/queries/feed'
@@ -122,9 +124,20 @@ function HomeScreenReady({
 }) {
   const {i18n} = useLingui()
   const ax = useAnalytics()
+  /*
+   * Liquid Reels: the videos feed is always the last home tab, for visitors
+   * and logged-in users alike. It is appended here (not persisted as a saved
+   * feed), so the "Feeds" browser link in the tab bar goes away with it.
+   */
+  const pinnedFeedInfosWithReels = useMemo(() => {
+    if (pinnedFeedInfos.some(f => f.uri === VIDEO_FEED_URI)) {
+      return pinnedFeedInfos
+    }
+    return [...pinnedFeedInfos, REELS_FEED_INFO]
+  }, [pinnedFeedInfos])
   const allFeeds = useMemo(
-    () => pinnedFeedInfos.map(f => f.feedDescriptor),
-    [pinnedFeedInfos],
+    () => pinnedFeedInfosWithReels.map(f => f.feedDescriptor),
+    [pinnedFeedInfosWithReels],
   )
   const maybeRawSelectedFeed: FeedDescriptor | undefined =
     useSelectedFeed() ?? allFeeds[0]
@@ -132,7 +145,7 @@ function HomeScreenReady({
   const maybeFoundIndex = allFeeds.indexOf(maybeRawSelectedFeed)
   const selectedIndex = Math.max(0, maybeFoundIndex)
   const maybeSelectedFeed: FeedDescriptor | undefined = allFeeds[selectedIndex]
-  const selectedFeedInfo = pinnedFeedInfos[selectedIndex]
+  const selectedFeedInfo = pinnedFeedInfosWithReels[selectedIndex]
   const requestNotificationsPermission = useRequestNotificationsPermission()
 
   useSetTitle(selectedFeedInfo && getLocalizedFeedName(selectedFeedInfo, i18n))
@@ -247,11 +260,11 @@ function HomeScreenReady({
           {...props}
           testID="homeScreenFeedTabs"
           onPressSelected={onPressSelected}
-          feeds={pinnedFeedInfos}
+          feeds={pinnedFeedInfosWithReels}
         />
       )
     },
-    [onPressSelected, pinnedFeedInfos, demoMode],
+    [onPressSelected, pinnedFeedInfosWithReels, demoMode],
   )
 
   const renderFollowingEmptyState = useCallback(() => {
@@ -299,8 +312,8 @@ function HomeScreenReady({
       onPageSelected={onPageSelected}
       onPageScrollStateChanged={onPageScrollStateChanged}
       renderTabBar={renderTabBar}>
-      {pinnedFeedInfos.length ? (
-        pinnedFeedInfos.map((feedInfo, index) => {
+      {pinnedFeedInfosWithReels.length ? (
+        pinnedFeedInfosWithReels.map((feedInfo, index) => {
           const feed = feedInfo.feedDescriptor
           if (feed === 'following') {
             return (
@@ -317,13 +330,23 @@ function HomeScreenReady({
             )
           }
           const savedFeedConfig = feedInfo.savedFeed
+          /*
+           * Liquid Reels: the official video feed (thevids) is down
+           * upstream (its service answers 500), so Reels fetches the
+           * Discover feed and the video-only filter keeps just its video
+           * posts. Switch this back to `feed` once thevids recovers.
+           */
+          const feedToFetch: FeedDescriptor =
+            feedInfo.uri === VIDEO_FEED_URI
+              ? `feedgen|${PROD_DEFAULT_FEED('whats-hot')}`
+              : feed
           return (
             <FeedPage
               key={feed}
               testID="customFeedPage"
               isPageFocused={maybeSelectedFeed === feed}
               isPageAdjacent={Math.abs(selectedIndex - index) === 1}
-              feed={feed}
+              feed={feedToFetch}
               renderEmptyState={renderCustomFeedEmptyState}
               savedFeedConfig={savedFeedConfig}
               feedInfo={feedInfo}
@@ -342,11 +365,22 @@ function HomeScreenReady({
       renderTabBar={renderTabBar}>
       <FeedPage
         testID="customFeedPage"
-        isPageFocused
-        isPageAdjacent={false}
+        isPageFocused={selectedIndex === 0}
+        isPageAdjacent={selectedIndex === 1}
         feed={`feedgen|${PROD_DEFAULT_FEED('whats-hot')}`}
         renderEmptyState={renderCustomFeedEmptyState}
-        feedInfo={pinnedFeedInfos[0]}
+        feedInfo={pinnedFeedInfosWithReels[0]}
+      />
+      <FeedPage
+        testID="reelsFeedPage"
+        isPageFocused={selectedIndex === 1}
+        isPageAdjacent={selectedIndex === 0}
+        // Liquid Reels: the official video feed (thevids) is down upstream,
+        // so Reels fetches the Discover feed and the video-only filter keeps
+        // just its video posts. Switch this back to thevids once it recovers.
+        feed={`feedgen|${PROD_DEFAULT_FEED('whats-hot')}`}
+        renderEmptyState={renderCustomFeedEmptyState}
+        feedInfo={REELS_FEED_INFO}
       />
     </Pager>
   )

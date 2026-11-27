@@ -13,7 +13,12 @@ import {
   useQueryClient,
 } from '@tanstack/react-query'
 
-import {DISCOVER_FEED_URI, DISCOVER_SAVED_FEED} from '#/lib/constants'
+import {
+  DISCOVER_FEED_URI,
+  DISCOVER_SAVED_FEED,
+  VIDEO_FEED_URI,
+  VIDEO_SAVED_FEED,
+} from '#/lib/constants'
 import {sanitizeDisplayName} from '#/lib/strings/display-names'
 import {sanitizeHandle} from '#/lib/strings/handles'
 import {GCTIME, STALE} from '#/state/queries'
@@ -438,6 +443,37 @@ const PWI_DISCOVER_FEED_STUB: SavedFeedSourceInfo = {
   savedFeed: {
     id: 'pwi-discover',
     ...DISCOVER_SAVED_FEED,
+  },
+  contentMode: undefined,
+}
+
+/**
+ * Liquid Reels tab: the official videos feed, appended to the home tabs for
+ * every user (visitors included). It is a presentation-level tab, not a
+ * persisted saved feed, so it never shows up in Settings as something the
+ * user pinned.
+ */
+export const REELS_FEED_INFO: SavedFeedSourceInfo = {
+  type: 'feed',
+  displayName: 'Reels',
+  uri: VIDEO_FEED_URI,
+  feedDescriptor: `feedgen|${VIDEO_FEED_URI}`,
+  route: {
+    href: '/',
+    name: 'Home',
+    params: {},
+  },
+  cid: '',
+  avatar: '',
+  description: new RichText({text: ''}),
+  creatorDid: '',
+  creatorHandle: '',
+  likeCount: 0,
+  likeUri: '',
+  // ---
+  savedFeed: {
+    id: 'liquid-reels',
+    ...VIDEO_SAVED_FEED,
   },
   contentMode: undefined,
 }

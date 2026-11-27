@@ -1,7 +1,11 @@
 import {type I18n} from '@lingui/core'
 import {msg} from '@lingui/core/macro'
 
-import {DISCOVER_FEED_URI, TIMELINE_SAVED_FEED} from '#/lib/constants'
+import {
+  DISCOVER_FEED_URI,
+  TIMELINE_SAVED_FEED,
+  VIDEO_FEED_URI,
+} from '#/lib/constants'
 
 type FeedNameSource = {
   displayName: string
@@ -14,6 +18,9 @@ export function getLocalizedFeedName(feed: FeedNameSource, i18n: I18n): string {
   }
   if (feed.uri === DISCOVER_FEED_URI) {
     return i18n._(msg({message: 'For you', context: 'feed-name'}))
+  }
+  if (feed.uri === VIDEO_FEED_URI) {
+    return i18n._(msg({message: 'Reels', context: 'feed-name'}))
   }
   return feed.displayName
 }

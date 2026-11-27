@@ -15,7 +15,11 @@ import {
   useNavigation,
 } from '@react-navigation/native'
 
-import {DISCOVER_FEED_URI, VIDEO_FEED_URIS} from '#/lib/constants'
+import {
+  DISCOVER_FEED_URI,
+  VIDEO_FEED_URI,
+  VIDEO_FEED_URIS,
+} from '#/lib/constants'
 import {useOpenComposer} from '#/lib/hooks/useOpenComposer'
 import {getRootNavigation, getTabState, TabState} from '#/lib/routes/helpers'
 import {type CommonNavigatorParams} from '#/lib/routes/types'
@@ -84,6 +88,8 @@ export function FeedPage({
     const _isVideoFeed = isBskyVideoFeed || feedIsVideoMode
     return IS_NATIVE && _isVideoFeed
   }, [feedInfo])
+  // Liquid Reels: video-only cards, on every platform.
+  const isReels = feedInfo.uri === VIDEO_FEED_URI
   const t = useTheme()
   const {gtMobile} = useBreakpoints()
 
@@ -164,6 +170,7 @@ export function FeedPage({
             headerOffset={headerOffset}
             savedFeedConfig={savedFeedConfig}
             isVideoFeed={isVideoFeed}
+            videoOnly={isReels}
             ref={feedRef}
           />
         </FeedFeedbackProvider>

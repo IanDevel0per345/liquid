@@ -168,7 +168,6 @@ export function ComposerPrompt() {
         a.relative,
         a.flex_row,
         a.align_start,
-        t.atoms.bg_contrast_25,
         {
           paddingLeft: 18,
           paddingRight: 15,
