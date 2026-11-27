@@ -144,6 +144,28 @@ export function ReelsFeed({
   )
 
   /*
+   * On web the list itself does not scroll - the document does - so one
+   * scroll gesture would otherwise slide past several videos. While this
+   * page is focused, the document snaps to one video at a time, like
+   * TikTok. The 47px padding is the tab bar, which stays pinned at the
+   * top, so a snapped video lands just below it instead of under it.
+   */
+  useEffect(() => {
+    if (!IS_WEB || !isPageFocused) {
+      return
+    }
+    const root = document.documentElement
+    const prevSnapType = root.style.scrollSnapType
+    const prevPaddingTop = root.style.scrollPaddingTop
+    root.style.scrollSnapType = 'y mandatory'
+    root.style.scrollPaddingTop = '47px'
+    return () => {
+      root.style.scrollSnapType = prevSnapType
+      root.style.scrollPaddingTop = prevPaddingTop
+    }
+  }, [isPageFocused])
+
+  /*
    * On web the list's viewability callback never fires (the animated
    * FlatList swallows it), and the list itself does not scroll - the
    * document does - so the current video is tracked with an

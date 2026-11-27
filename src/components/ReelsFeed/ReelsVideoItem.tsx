@@ -10,7 +10,7 @@ import {Trans} from '@lingui/react/macro'
 import * as bsky from '#/types/bsky'
 import {sanitizeDisplayName} from '#/lib/strings/display-names'
 import {sanitizeHandle} from '#/lib/strings/handles'
-import {atoms as a, useBreakpoints, useTheme} from '#/alf'
+import {atoms as a, useBreakpoints, useTheme, web} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
 import {Link} from '#/components/Link'
 import {RichText} from '#/components/RichText'
@@ -113,6 +113,13 @@ export function ReelsVideoItem({
         style={[
           a.relative,
           {height, width: '100%', backgroundColor: '#000000'},
+          /*
+           * Web: each video is a snap point, so one scroll gesture lands
+           * on exactly one video, like TikTok, instead of sliding past
+           * several. The snap itself is turned on by ReelsFeed while
+           * this page is focused.
+           */
+          web({scrollSnapAlign: 'start'}),
         ]}>
         {shouldBlur ? (
           <View style={[a.flex_1, a.align_center, a.justify_center]}>

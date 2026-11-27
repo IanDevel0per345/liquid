@@ -447,7 +447,12 @@ function TabBarItem({
       <PressableWithHover
         testID={`${testID}-selector-${index}`}
         style={[styles.item, align === 'center' && styles.itemCentered]}
-        hoverStyle={t.atoms.bg_contrast_25}
+        /*
+         * Liquid: no background on hover. The hover fill turned the tab
+         * into a blue square behind the text; the selected tab is
+         * already marked by the blue underline and the text.
+         */
+        hoverStyle={{}}
         onPress={() => onPressItem(index)}
         accessibilityLabel={unread ? l`${item}, unread` : undefined}
         accessibilityHint=""

@@ -127,7 +127,12 @@ export function TabBar({
                 itemRefs.current[i] = node as any
               }}
               style={[styles.item, align === 'left' && leftAlignedStyles.item]}
-              hoverStyle={t.atoms.bg_contrast_25}
+              /*
+               * Liquid: no background on hover. The hover fill turned the
+               * tab into a blue square behind the text; the selected tab
+               * is already marked by the blue underline and the text.
+               */
+              hoverStyle={{}}
               onPress={() => onPressItem(i)}
               accessibilityLabel={unread?.[i] ? l`${item}, unread` : undefined}
               accessibilityHint=""
