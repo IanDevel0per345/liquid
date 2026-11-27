@@ -12,6 +12,7 @@ const mockDispatch = jest.fn()
 const mockSetDrawerOpen = jest.fn()
 const mockMetric = jest.fn()
 let mockHasSession = true
+let mockIsDrawerOpen = true
 let mockAtmosphereEnabled = true
 let mockNavigationState: State
 
@@ -34,7 +35,22 @@ jest.mock('#/state/session', () => ({
 }))
 jest.mock('#/state/shell', () => ({
   useSetDrawerOpen: () => mockSetDrawerOpen,
+  useIsDrawerOpen: () => mockIsDrawerOpen,
 }))
+jest.mock('react-native-reanimated', () => {
+  const {View} = require('react-native') as typeof import('react-native')
+  return {
+    __esModule: true,
+    default: {View, ScrollView: View, FlatList: View},
+    useAnimatedStyle: () => ({}),
+    useReducedMotion: () => false,
+    useSharedValue: (value: number) => ({value}),
+    withDelay: (_delay: number, value: unknown) => value,
+    withSpring: (value: unknown) => value,
+    withTiming: (value: unknown) => value,
+  }
+})
+jest.mock('react-native-worklets', () => ({scheduleOnRN: () => {}}))
 jest.mock('#/state/events', () => ({emitSoftReset: jest.fn()}))
 jest.mock('#/state/queries/notifications/unread', () => ({
   useUnreadNotifications: () => '',

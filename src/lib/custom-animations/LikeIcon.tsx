@@ -13,16 +13,16 @@ import {
 
 const keyframe = new Keyframe({
   0: {
-    transform: [{scale: 1}],
+    transform: [{scale: 1}, {rotate: '0deg'}],
   },
   10: {
-    transform: [{scale: 0.7}],
+    transform: [{scale: 0.7}, {rotate: '-12deg'}],
   },
   40: {
-    transform: [{scale: 1.2}],
+    transform: [{scale: 1.45}, {rotate: '10deg'}],
   },
   100: {
-    transform: [{scale: 1}],
+    transform: [{scale: 1}, {rotate: '0deg'}],
   },
 })
 
@@ -32,17 +32,17 @@ const circle1Keyframe = new Keyframe({
     transform: [{scale: 0}],
   },
   10: {
-    opacity: 0.4,
+    opacity: 0.5,
   },
   40: {
-    transform: [{scale: 1.5}],
+    transform: [{scale: 2.2}],
   },
   95: {
-    opacity: 0.4,
+    opacity: 0.5,
   },
   100: {
     opacity: 0,
-    transform: [{scale: 1.5}],
+    transform: [{scale: 2.2}],
   },
 })
 
@@ -62,7 +62,7 @@ const circle2Keyframe = new Keyframe({
   },
   100: {
     opacity: 0,
-    transform: [{scale: 1.5}],
+    transform: [{scale: 2.2}],
   },
 })
 
@@ -84,7 +84,7 @@ export function AnimatedLikeIcon({
       <LayoutAnimationConfig skipEntering>
         {isLiked ? (
           <Animated.View
-            entering={shouldAnimate ? keyframe.duration(300) : undefined}>
+            entering={shouldAnimate ? keyframe.duration(400) : undefined}>
             <HeartIconFilled style={{color: t.palette.pink}} width={size} />
           </Animated.View>
         ) : (
@@ -96,7 +96,7 @@ export function AnimatedLikeIcon({
         {isLiked && shouldAnimate ? (
           <>
             <Animated.View
-              entering={circle1Keyframe.duration(300)}
+              entering={circle1Keyframe.duration(400)}
               style={{
                 position: 'absolute',
                 backgroundColor: t.palette.pink,
@@ -111,7 +111,7 @@ export function AnimatedLikeIcon({
               }}
             />
             <Animated.View
-              entering={circle2Keyframe.duration(300)}
+              entering={circle2Keyframe.duration(400)}
               style={{
                 position: 'absolute',
                 backgroundColor: t.atoms.bg.backgroundColor,

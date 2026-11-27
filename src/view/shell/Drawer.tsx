@@ -1,4 +1,10 @@
-import {type ComponentProps, type JSX, memo, useCallback} from 'react'
+import {
+  type ComponentProps,
+  type JSX,
+  memo,
+  useCallback,
+  useEffect,
+} from 'react'
 import {
   Linking,
   Pressable,
@@ -6,6 +12,14 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native'
+import Animated, {
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withDelay,
+  withSpring,
+  withTiming,
+} from 'react-native-reanimated'
 import {useSafeAreaInsets} from 'react-native-safe-area-context'
 import {plural} from '@lingui/core/macro'
 import {Plural, Trans, useLingui} from '@lingui/react/macro'
@@ -35,7 +49,7 @@ import {useModerationInboxUnreadCountQuery} from '#/state/queries/moderation-inb
 import {useUnreadNotifications} from '#/state/queries/notifications/unread'
 import {useProfileQuery} from '#/state/queries/profile'
 import {type SessionAccount, useSession} from '#/state/session'
-import {useSetDrawerOpen} from '#/state/shell'
+import {useIsDrawerOpen, useSetDrawerOpen} from '#/state/shell'
 import {formatCount} from '#/view/com/util/numeric/format'
 import {UserAvatar} from '#/view/com/util/UserAvatar'
 import {useLogoVariant} from '#/view/icons/useLogoVariant'
@@ -211,6 +225,7 @@ let DrawerContent = ({}: React.PropsWithoutRef<{}>): React.ReactNode => {
   const t = useTheme()
   const insets = useSafeAreaInsets()
   const setDrawerOpen = useSetDrawerOpen()
+  const isDrawerOpen = useIsDrawerOpen()
   const navigation = useNavigation<RootNavigationProp>()
   const ax = useAnalytics()
   const {
@@ -381,64 +396,92 @@ let DrawerContent = ({}: React.PropsWithoutRef<{}>): React.ReactNode => {
             ),
           },
         ]}>
-        <View style={[a.px_xl]}>
-          {hasSession && currentAccount ? (
-            <DrawerProfileCard
-              account={currentAccount}
-              onPressProfile={onPressDrawerHeaderProfile}
-              onPressShare={
-                IS_NATIVE
-                  ? () => {
-                      ax.metric('invite:dialog:open', {logContext: 'Drawer'})
-                      setDrawerOpen(false)
-                      inviteFriendsControl.open()
-                    }
-                  : undefined
-              }
-            />
-          ) : (
-            <View style={[a.pr_xl]}>
-              <NavSignupCard />
-            </View>
-          )}
+        <DrawerEntrance index={0} open={isDrawerOpen} zoom>
+          <View style={[a.px_xl]}>
+            {hasSession && currentAccount ? (
+              <DrawerProfileCard
+                account={currentAccount}
+                onPressProfile={onPressDrawerHeaderProfile}
+                onPressShare={
+                  IS_NATIVE
+                    ? () => {
+                        ax.metric('invite:dialog:open', {logContext: 'Drawer'})
+                        setDrawerOpen(false)
+                        inviteFriendsControl.open()
+                      }
+                    : undefined
+                }
+              />
+            ) : (
+              <View style={[a.pr_xl]}>
+                <NavSignupCard />
+              </View>
+            )}
 
-          <OTAChannelNotice style={[a.mt_lg]} />
+            <OTAChannelNotice style={[a.mt_lg]} />
 
-          <Divider style={[a.mt_xl, a.mb_sm]} />
-        </View>
+            <Divider style={[a.mt_xl, a.mb_sm]} />
+          </View>
+        </DrawerEntrance>
 
         {hasSession ? (
           <>
-            <SearchMenuItem isActive={isAtSearch} onPress={onPressSearch} />
-            <HomeMenuItem isActive={isAtHome} onPress={onPressHome} />
-            <ChatMenuItem isActive={isAtMessages} onPress={onPressMessages} />
-            <NotificationsMenuItem
-              isActive={isAtNotifications}
-              onPress={onPressNotifications}
-            />
-            {isAtmosphereEnabled && (
-              <AtmosphereMenuItem
-                isActive={isAtAtmosphere}
-                onPress={onPressAtmosphere}
+            <DrawerEntrance index={1} open={isDrawerOpen}>
+              <SearchMenuItem isActive={isAtSearch} onPress={onPressSearch} />
+            </DrawerEntrance>
+            <DrawerEntrance index={2} open={isDrawerOpen}>
+              <HomeMenuItem isActive={isAtHome} onPress={onPressHome} />
+            </DrawerEntrance>
+            <DrawerEntrance index={3} open={isDrawerOpen}>
+              <ChatMenuItem isActive={isAtMessages} onPress={onPressMessages} />
+            </DrawerEntrance>
+            <DrawerEntrance index={4} open={isDrawerOpen}>
+              <NotificationsMenuItem
+                isActive={isAtNotifications}
+                onPress={onPressNotifications}
               />
+            </DrawerEntrance>
+            {isAtmosphereEnabled && (
+              <DrawerEntrance index={5} open={isDrawerOpen}>
+                <AtmosphereMenuItem
+                  isActive={isAtAtmosphere}
+                  onPress={onPressAtmosphere}
+                />
+              </DrawerEntrance>
             )}
-            <FeedsMenuItem isActive={isAtFeeds} onPress={onPressMyFeeds} />
-            <ListsMenuItem onPress={onPressLists} />
-            <BookmarksMenuItem
-              isActive={isAtBookmarks}
-              onPress={onPressBookmarks}
-            />
-            <ProfileMenuItem
-              isActive={isAtMyProfile}
-              onPress={onPressProfile}
-            />
-            <SettingsMenuItem onPress={onPressSettings} />
+            <DrawerEntrance index={6} open={isDrawerOpen}>
+              <FeedsMenuItem isActive={isAtFeeds} onPress={onPressMyFeeds} />
+            </DrawerEntrance>
+            <DrawerEntrance index={7} open={isDrawerOpen}>
+              <ListsMenuItem onPress={onPressLists} />
+            </DrawerEntrance>
+            <DrawerEntrance index={8} open={isDrawerOpen}>
+              <BookmarksMenuItem
+                isActive={isAtBookmarks}
+                onPress={onPressBookmarks}
+              />
+            </DrawerEntrance>
+            <DrawerEntrance index={9} open={isDrawerOpen}>
+              <ProfileMenuItem
+                isActive={isAtMyProfile}
+                onPress={onPressProfile}
+              />
+            </DrawerEntrance>
+            <DrawerEntrance index={10} open={isDrawerOpen}>
+              <SettingsMenuItem onPress={onPressSettings} />
+            </DrawerEntrance>
           </>
         ) : (
           <>
-            <HomeMenuItem isActive={isAtHome} onPress={onPressHome} />
-            <FeedsMenuItem isActive={isAtFeeds} onPress={onPressMyFeeds} />
-            <SearchMenuItem isActive={isAtSearch} onPress={onPressSearch} />
+            <DrawerEntrance index={1} open={isDrawerOpen}>
+              <HomeMenuItem isActive={isAtHome} onPress={onPressHome} />
+            </DrawerEntrance>
+            <DrawerEntrance index={2} open={isDrawerOpen}>
+              <FeedsMenuItem isActive={isAtFeeds} onPress={onPressMyFeeds} />
+            </DrawerEntrance>
+            <DrawerEntrance index={3} open={isDrawerOpen}>
+              <SearchMenuItem isActive={isAtSearch} onPress={onPressSearch} />
+            </DrawerEntrance>
           </>
         )}
 
@@ -448,10 +491,12 @@ let DrawerContent = ({}: React.PropsWithoutRef<{}>): React.ReactNode => {
         </View>
       </ScrollView>
 
-      <DrawerFooter
-        onPressFeedback={onPressFeedback}
-        onPressHelp={onPressHelp}
-      />
+      <DrawerEntrance index={hasSession ? 11 : 4} open={isDrawerOpen}>
+        <DrawerFooter
+          onPressFeedback={onPressFeedback}
+          onPressHelp={onPressHelp}
+        />
+      </DrawerEntrance>
       <InviteFriendsDialog control={inviteFriendsControl} />
     </View>
   )
@@ -511,6 +556,46 @@ let DrawerFooter = ({
   )
 }
 DrawerFooter = memo(DrawerFooter)
+
+/**
+ * Fades and slides one drawer row in, staggered by its position in the
+ * menu, every time the drawer opens. When the drawer closes the rows
+ * fade out quickly so the cascade replays on the next open.
+ */
+function DrawerEntrance({
+  index,
+  open,
+  zoom,
+  children,
+}: {
+  index: number
+  open: boolean
+  zoom?: boolean
+  children: React.ReactNode
+}) {
+  const progress = useSharedValue(0)
+  const reducedMotion = useReducedMotion()
+
+  useEffect(() => {
+    if (reducedMotion) {
+      progress.value = open ? 1 : 0
+      return
+    }
+    progress.value = open
+      ? withDelay(index * 40, withSpring(1, {damping: 24, stiffness: 300}))
+      : withTiming(0, {duration: 100})
+  }, [open, index, reducedMotion, progress])
+
+  const animatedStyle = useAnimatedStyle(() => ({
+    opacity: progress.value,
+    transform: [
+      {translateX: (1 - progress.value) * -24},
+      {scale: zoom ? 0.94 + progress.value * 0.06 : 1},
+    ],
+  }))
+
+  return <Animated.View style={animatedStyle}>{children}</Animated.View>
+}
 
 interface MenuItemProps extends ComponentProps<typeof PressableScale> {
   icon: JSX.Element

@@ -21,6 +21,7 @@ import {
 import {type RichText as RichTextType} from '@bsky/sdk/richtext'
 import {useLingui} from '@lingui/react/macro'
 import {useQueryClient} from '@tanstack/react-query'
+import Animated, {FadeInDown, useReducedMotion} from 'react-native-reanimated'
 
 import {DISCOVER_FEED_URI, KNOWN_SHUTDOWN_FEEDS} from '#/lib/constants'
 import {useBottomBarOffset} from '#/lib/hooks/useBottomBarOffset'
@@ -257,6 +258,7 @@ let PostFeed = ({
   const t = useTheme()
   const {t: l} = useLingui()
   const queryClient = useQueryClient()
+  const reducedMotion = useReducedMotion()
   const {currentAccount, hasSession} = useSession()
   const initialNumToRender = useInitialNumToRender()
   const feedFeedback = useFeedFeedbackContext()
@@ -872,28 +874,31 @@ let PostFeed = ({
         const indexInSlice = row.indexInSlice
         const item = slice.items[indexInSlice]
         return (
-          <PostFeedItem
-            post={item.post}
-            record={item.record}
-            postNumbering={item.postNumbering}
-            reason={indexInSlice === 0 ? slice.reason : undefined}
-            feedContext={slice.feedContext}
-            reqId={slice.reqId}
-            moderation={item.moderation}
-            parentAuthor={item.parentAuthor}
-            showReplyTo={row.showReplyTo}
-            isThreadParent={isThreadParentAt(slice.items, indexInSlice)}
-            isThreadChild={isThreadChildAt(slice.items, indexInSlice)}
-            isThreadLastChild={
-              isThreadChildAt(slice.items, indexInSlice) &&
-              slice.items.length === indexInSlice + 1
-            }
-            isParentBlocked={item.isParentBlocked}
-            isParentNotFound={item.isParentNotFound}
-            hideTopBorder={rowIndex === 0 && indexInSlice === 0}
-            rootPost={slice.items[0].post}
-            onShowLess={onPressShowLess}
-          />
+          <Animated.View
+            entering={reducedMotion ? undefined : FadeInDown.duration(280)}>
+            <PostFeedItem
+              post={item.post}
+              record={item.record}
+              postNumbering={item.postNumbering}
+              reason={indexInSlice === 0 ? slice.reason : undefined}
+              feedContext={slice.feedContext}
+              reqId={slice.reqId}
+              moderation={item.moderation}
+              parentAuthor={item.parentAuthor}
+              showReplyTo={row.showReplyTo}
+              isThreadParent={isThreadParentAt(slice.items, indexInSlice)}
+              isThreadChild={isThreadChildAt(slice.items, indexInSlice)}
+              isThreadLastChild={
+                isThreadChildAt(slice.items, indexInSlice) &&
+                slice.items.length === indexInSlice + 1
+              }
+              isParentBlocked={item.isParentBlocked}
+              isParentNotFound={item.isParentNotFound}
+              hideTopBorder={rowIndex === 0 && indexInSlice === 0}
+              rootPost={slice.items[0].post}
+              onShowLess={onPressShowLess}
+            />
+          </Animated.View>
         )
       } else if (row.type === 'sliceViewFullThread') {
         return <ViewFullThread uri={row.uri} />
@@ -948,6 +953,7 @@ let PostFeed = ({
       feedCacheKey,
       onPressShowLess,
       t,
+      reducedMotion,
     ],
   )
 

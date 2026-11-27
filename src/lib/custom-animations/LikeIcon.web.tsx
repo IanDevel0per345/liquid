@@ -15,26 +15,26 @@ const animationConfig = {
 }
 
 const keyframe = [
-  {transform: 'scale(1)'},
-  {transform: 'scale(0.7)'},
-  {transform: 'scale(1.2)'},
-  {transform: 'scale(1)'},
+  {transform: 'scale(1) rotate(0deg)', offset: 0},
+  {transform: 'scale(0.7) rotate(-12deg)', offset: 0.1},
+  {transform: 'scale(1.45) rotate(10deg)', offset: 0.4},
+  {transform: 'scale(1) rotate(0deg)', offset: 1},
 ]
 
 const circle1Keyframe = [
-  {opacity: 0, transform: 'scale(0)'},
-  {opacity: 0.4},
-  {transform: 'scale(1.5)'},
-  {opacity: 0.4},
-  {opacity: 0, transform: 'scale(1.5)'},
+  {opacity: 0, transform: 'scale(0)', offset: 0},
+  {opacity: 0.5, offset: 0.1},
+  {transform: 'scale(2.2)', offset: 0.4},
+  {opacity: 0.5, offset: 0.95},
+  {opacity: 0, transform: 'scale(2.2)', offset: 1},
 ]
 
 const circle2Keyframe = [
-  {opacity: 0, transform: 'scale(0)'},
-  {opacity: 1},
-  {transform: 'scale(0)'},
-  {opacity: 1},
-  {opacity: 0, transform: 'scale(1.5)'},
+  {opacity: 0, transform: 'scale(0)', offset: 0},
+  {opacity: 1, offset: 0.1},
+  {transform: 'scale(0)', offset: 0.4},
+  {opacity: 1, offset: 0.95},
+  {opacity: 0, transform: 'scale(2.2)', offset: 1},
 ]
 
 export function AnimatedLikeIcon({

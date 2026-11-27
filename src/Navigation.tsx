@@ -802,6 +802,14 @@ function screenOptions(t: Theme) {
     fullScreenGestureEnabled: true,
     headerShown: false,
     contentStyle: t.atoms.bg,
+    // On web the native-stack slide is emulated in JS and feels stiff;
+    // a short fade is smoother. Native keeps the platform slide.
+    ...(IS_WEB
+      ? {
+          animation: 'fade' as const,
+          animationDuration: 250,
+        }
+      : {}),
   } as const
 }
 

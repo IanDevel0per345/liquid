@@ -8,6 +8,7 @@ import {type BottomTabBarProps} from '@react-navigation/bottom-tabs'
 import {StackActions} from '@react-navigation/native'
 
 import {PressableScale} from '#/lib/custom-animations/PressableScale'
+import {TabIconBounce} from '#/lib/custom-animations/TabIconBounce'
 import {BOTTOM_BAR_AVI} from '#/lib/demo'
 import {useHaptics} from '#/lib/haptics'
 import {useDedupe} from '#/lib/hooks/useDedupe'
@@ -181,6 +182,7 @@ export function BottomBar({navigation}: BottomTabBarProps) {
           <>
             <Btn
               testID="bottomBarHomeBtn"
+              isActive={isAtHome}
               icon={
                 isAtHome ? (
                   <HomeFilled
@@ -216,12 +218,14 @@ export function BottomBar({navigation}: BottomTabBarProps) {
                 )
               }
               onPress={onPressSearch}
+              isActive={isAtSearch}
               accessibilityRole="search"
               accessibilityLabel={l`Search`}
               accessibilityHint=""
             />
             <Btn
               testID="bottomBarMessagesBtn"
+              isActive={isAtMessages}
               icon={
                 isAtMessages ? (
                   <MessageFilled
@@ -263,6 +267,7 @@ export function BottomBar({navigation}: BottomTabBarProps) {
             />
             <Btn
               testID="bottomBarNotificationsBtn"
+              isActive={isAtNotifications}
               icon={
                 isAtNotifications ? (
                   <BellFilled
@@ -294,6 +299,7 @@ export function BottomBar({navigation}: BottomTabBarProps) {
             />
             <Btn
               testID="bottomBarProfileBtn"
+              isActive={isAtMyProfile}
               icon={
                 <View style={styles.ctrlIconSizingWrapper}>
                   <View
@@ -386,6 +392,7 @@ interface BtnProps extends Pick<
 > {
   testID?: string
   icon: JSX.Element
+  isActive?: boolean
   notificationCount?: string
   hasNew?: boolean
   onPress?: (event: GestureResponderEvent) => void
@@ -395,6 +402,7 @@ interface BtnProps extends Pick<
 function Btn({
   testID,
   icon,
+  isActive,
   hasNew,
   notificationCount,
   onPress,
@@ -417,7 +425,7 @@ function Btn({
       targetScale={0.8}
       accessibilityLargeContentTitle={accessibilityLabel}
       accessibilityShowsLargeContentViewer>
-      {icon}
+      <TabIconBounce isActive={isActive ?? false}>{icon}</TabIconBounce>
       {notificationCount ? (
         <View
           style={[

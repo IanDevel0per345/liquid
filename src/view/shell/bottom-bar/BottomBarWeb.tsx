@@ -7,6 +7,7 @@ import {Trans} from '@lingui/react/macro'
 import {useNavigationState} from '@react-navigation/native'
 
 import {useHideBottomBarBorder} from '#/lib/hooks/useHideBottomBarBorder'
+import {TabIconBounce} from '#/lib/custom-animations/TabIconBounce'
 import {useMinimalShellFooterTransform} from '#/lib/hooks/useMinimalShellTransform'
 import {getCurrentRoute, isTab} from '#/lib/routes/helpers'
 import {makeProfileLink} from '#/lib/routes/links'
@@ -112,11 +113,13 @@ export function BottomBarWeb() {
               {({isActive}) => {
                 const Icon = isActive ? HomeFilled : Home
                 return (
-                  <Icon
-                    aria-hidden={true}
-                    width={iconWidth + 1}
-                    style={[styles.ctrlIcon, t.atoms.text, styles.homeIcon]}
-                  />
+                  <TabIconBounce isActive={isActive}>
+                    <Icon
+                      aria-hidden={true}
+                      width={iconWidth + 1}
+                      style={[styles.ctrlIcon, t.atoms.text, styles.homeIcon]}
+                    />
+                  </TabIconBounce>
                 )
               }}
             </NavItem>
@@ -124,11 +127,13 @@ export function BottomBarWeb() {
               {({isActive}) => {
                 const Icon = isActive ? MagnifyingGlassFilled : MagnifyingGlass
                 return (
-                  <Icon
-                    aria-hidden={true}
-                    width={iconWidth + 2}
-                    style={[styles.ctrlIcon, t.atoms.text, styles.searchIcon]}
-                  />
+                  <TabIconBounce isActive={isActive}>
+                    <Icon
+                      aria-hidden={true}
+                      width={iconWidth + 2}
+                      style={[styles.ctrlIcon, t.atoms.text, styles.searchIcon]}
+                    />
+                  </TabIconBounce>
                 )
               }}
             </NavItem>
@@ -150,15 +155,17 @@ export function BottomBarWeb() {
                   {({isActive}) => {
                     const Icon = isActive ? MessageFilled : Message
                     return (
-                      <Icon
-                        aria-hidden={true}
-                        width={iconWidth - 1}
-                        style={[
-                          styles.ctrlIcon,
-                          t.atoms.text,
-                          styles.messagesIcon,
-                        ]}
-                      />
+                      <TabIconBounce isActive={isActive}>
+                        <Icon
+                          aria-hidden={true}
+                          width={iconWidth - 1}
+                          style={[
+                            styles.ctrlIcon,
+                            t.atoms.text,
+                            styles.messagesIcon,
+                          ]}
+                        />
+                      </TabIconBounce>
                     )
                   }}
                 </NavItem>
@@ -170,11 +177,17 @@ export function BottomBarWeb() {
                   {({isActive}) => {
                     const Icon = isActive ? BellFilled : Bell
                     return (
-                      <Icon
-                        aria-hidden={true}
-                        width={iconWidth}
-                        style={[styles.ctrlIcon, t.atoms.text, styles.bellIcon]}
-                      />
+                      <TabIconBounce isActive={isActive}>
+                        <Icon
+                          aria-hidden={true}
+                          width={iconWidth}
+                          style={[
+                            styles.ctrlIcon,
+                            t.atoms.text,
+                            styles.bellIcon,
+                          ]}
+                        />
+                      </TabIconBounce>
                     )
                   }}
                 </NavItem>
@@ -191,29 +204,31 @@ export function BottomBarWeb() {
                   navItem="profile"
                   onLongPress={onLongPressProfile}>
                   {({isActive}) => (
-                    <View style={styles.ctrlIconSizingWrapper}>
-                      <View
-                        style={[
-                          styles.ctrlIcon,
-                          isLabeler
-                            ? styles.profileIconSquare
-                            : styles.profileIcon,
-                          isActive && [
+                    <TabIconBounce isActive={isActive}>
+                      <View style={styles.ctrlIconSizingWrapper}>
+                        <View
+                          style={[
+                            styles.ctrlIcon,
                             isLabeler
-                              ? styles.onProfileSquare
-                              : styles.onProfile,
-                            {borderColor: t.atoms.text.color},
-                          ],
-                        ]}>
-                        <UserAvatar
-                          avatar={profile?.avatar}
-                          size={iconWidth - 3}
-                          type={
-                            profile?.associated?.labeler ? 'labeler' : 'user'
-                          }
-                        />
+                              ? styles.profileIconSquare
+                              : styles.profileIcon,
+                            isActive && [
+                              isLabeler
+                                ? styles.onProfileSquare
+                                : styles.onProfile,
+                              {borderColor: t.atoms.text.color},
+                            ],
+                          ]}>
+                          <UserAvatar
+                            avatar={profile?.avatar}
+                            size={iconWidth - 3}
+                            type={
+                              profile?.associated?.labeler ? 'labeler' : 'user'
+                            }
+                          />
+                        </View>
                       </View>
-                    </View>
+                    </TabIconBounce>
                   )}
                 </NavItem>
               </>
