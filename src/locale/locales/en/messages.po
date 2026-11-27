@@ -1720,7 +1720,7 @@ msgstr "Add filter"
 msgid "Add group chat members"
 msgstr "Add group chat members"
 
-#: src/view/com/feeds/ComposerPrompt.tsx:245
+#: src/view/com/feeds/ComposerPrompt.tsx:239
 msgid "Add image"
 msgstr ""
 
@@ -3217,6 +3217,8 @@ msgstr "Cancels signing in so you can check your username"
 #: src/components/PostControls/index.tsx:124
 #: src/components/PostControls/index.tsx:148
 #: src/components/PostControls/PostMenu/PostMenuControlItems.tsx:69
+#: src/components/ReelsFeed/ReelsActionRail.tsx:77
+#: src/components/ReelsFeed/ReelsActionRail.tsx:95
 #: src/state/shell/composer/index.tsx:134
 #: src/view/com/composer/Composer.tsx:408
 msgid "Cannot interact with a blocked user"
@@ -3847,6 +3849,12 @@ msgstr ""
 #: src/lib/interests.ts:56
 msgid "Comics"
 msgstr ""
+
+#. Accessibility label for the comment button
+#. placeholder {0}: post.replyCount || 0
+#: src/components/ReelsFeed/ReelsActionRail.tsx:173
+msgid "Comment ({0, plural, one {# reply} other {# replies}})"
+msgstr "Comment ({0, plural, one {# reply} other {# replies}})"
 
 #: src/screens/ModerationInbox/components/util/reportActionLabel.ts:40
 msgid "Communication sent"
@@ -8271,9 +8279,11 @@ msgstr ""
 msgid "Like"
 msgstr ""
 
+#. Accessibility label for the like button when the post has not been liked
 #. Accessibility label for the like button when the post has not been liked, verb form followed by number of likes and noun form
 #. placeholder {0}: post.likeCount || 0
 #: src/components/PostControls/index.tsx:256
+#: src/components/ReelsFeed/ReelsActionRail.tsx:143
 msgid "Like ({0, plural, one {# like} other {# likes}})"
 msgstr ""
 
@@ -8613,11 +8623,11 @@ msgid "Load new notifications"
 msgstr ""
 
 #: src/components/NewPostsPill/index.tsx:168
-#: src/features/followingV2/home/FeedPage.tsx:188
+#: src/features/followingV2/home/FeedPage.tsx:200
 #: src/screens/CustomFeed/index.tsx:208
 #: src/screens/Profile/Sections/Feed.tsx:121
 #: src/screens/ProfileList/FeedSection.tsx:113
-#: src/view/com/feeds/FeedPage.tsx:187
+#: src/view/com/feeds/FeedPage.tsx:199
 msgid "Load new posts"
 msgstr ""
 
@@ -9214,6 +9224,10 @@ msgstr ""
 msgid "Mute thread"
 msgstr ""
 
+#: src/components/ReelsFeed/ReelsVideoItem.tsx:156
+msgid "Mute video"
+msgstr "Mute video"
+
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:657
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:659
 msgid "Mute words & tags"
@@ -9367,7 +9381,7 @@ msgstr "New chat with {0} and {1}"
 msgid "New chat with {0}, {1}, and {memberCount, plural, one {{memberCount} more} other {{memberCount} more}}."
 msgstr "New chat with {0}, {1}, and {memberCount, plural, one {{memberCount} more} other {{memberCount} more}}."
 
-#: src/features/followingV2/home/FeedPage.tsx:199
+#: src/features/followingV2/home/FeedPage.tsx:211
 #: src/view/shell/desktop/LeftNav.tsx:661
 msgctxt "action"
 msgid "New Drop"
@@ -9446,7 +9460,7 @@ msgid "New post"
 msgstr ""
 
 #: src/screens/Notifications/index.tsx:84
-#: src/view/com/feeds/FeedPage.tsx:198
+#: src/view/com/feeds/FeedPage.tsx:210
 msgctxt "action"
 msgid "New post"
 msgstr ""
@@ -9835,6 +9849,10 @@ msgstr "No trending topics are available right now."
 msgid "No video posts yet"
 msgstr ""
 
+#: src/components/ReelsFeed/ReelsFeed.tsx:166
+msgid "No videos here yet"
+msgstr "No videos here yet"
+
 #: src/components/dialogs/PostInteractionSettingsDialog.tsx:473
 msgid "Nobody"
 msgstr ""
@@ -10170,7 +10188,7 @@ msgstr "Open advanced search options"
 msgid "Open avatar creator"
 msgstr ""
 
-#: src/view/com/feeds/ComposerPrompt.tsx:223
+#: src/view/com/feeds/ComposerPrompt.tsx:217
 msgid "Open camera"
 msgstr ""
 
@@ -10395,7 +10413,7 @@ msgstr ""
 msgid "Opens composer"
 msgstr ""
 
-#: src/view/com/feeds/ComposerPrompt.tsx:224
+#: src/view/com/feeds/ComposerPrompt.tsx:218
 msgid "Opens device camera"
 msgstr ""
 
@@ -10424,7 +10442,7 @@ msgstr "Opens full image"
 msgid "Opens helpdesk in browser"
 msgstr ""
 
-#: src/view/com/feeds/ComposerPrompt.tsx:246
+#: src/view/com/feeds/ComposerPrompt.tsx:240
 msgid "Opens image picker"
 msgstr ""
 
@@ -11124,6 +11142,7 @@ msgstr ""
 msgid "Post failed to upload. Please check your Internet connection and try again."
 msgstr ""
 
+#: src/components/ReelsFeed/ReelsVideoItem.tsx:61
 #: src/screens/PostThread/components/ThreadItemAnchor.tsx:135
 #: src/screens/PostThread/components/ThreadItemPost.tsx:121
 #: src/screens/PostThread/components/ThreadItemTreePost.tsx:112
@@ -12255,9 +12274,12 @@ msgctxt "action"
 msgid "Repost"
 msgstr ""
 
+#. Accessibility label for the repost button when the post has not been reposted
 #. Accessibility label for the repost button when the post has not been reposted, verb form followed by number of reposts and noun form
+#. placeholder {0}: (post.repostCount ?? 0) + (post.quoteCount ?? 0)
 #. placeholder {0}: repostCount || 0
 #: src/components/PostControls/RepostButton.tsx:81
+#: src/components/ReelsFeed/ReelsActionRail.tsx:201
 msgid "Repost ({0, plural, one {# repost} other {# reposts}})"
 msgstr ""
 
@@ -13187,6 +13209,10 @@ msgstr ""
 msgid "Send via chat"
 msgstr "Send via chat"
 
+#: src/components/ReelsFeed/ReelsVideoItem.tsx:119
+msgid "Sensitive content"
+msgstr "Sensitive content"
+
 #. placeholder {0}: formatDateTime(i18n, new Date(message.sentAt), { timeStyle: 'short', })
 #: src/components/dms/MessageContextMenu.tsx:174
 msgid "Sent at {0}"
@@ -13335,7 +13361,7 @@ msgid "Share"
 msgstr ""
 
 #: src/view/com/composer/Composer.tsx:1682
-#: src/view/com/feeds/ComposerPrompt.tsx:214
+#: src/view/com/feeds/ComposerPrompt.tsx:208
 msgid "Share a drop..."
 msgstr "Share a drop..."
 
@@ -13608,6 +13634,11 @@ msgstr "Show reposts in feeds"
 #: src/screens/Settings/FollowingFeedPreferences.tsx:143
 msgid "Show samples of your saved feeds in your Following feed"
 msgstr ""
+
+#: src/components/ReelsFeed/ReelsVideoItem.tsx:122
+#: src/components/ReelsFeed/ReelsVideoItem.tsx:127
+msgid "Show video"
+msgstr "Show video"
 
 #: src/lib/moderation/useLabelBehaviorDescription.ts:61
 msgid "Show warning"
@@ -14815,9 +14846,9 @@ msgstr ""
 msgid "There was an issue fetching notifications. Tap here to try again."
 msgstr ""
 
-#: src/features/followingV2/home/PostFeed.tsx:1123
+#: src/features/followingV2/home/PostFeed.tsx:1104
 #: src/screens/Search/Explore.tsx:1052
-#: src/view/com/posts/PostFeed.tsx:849
+#: src/view/com/posts/PostFeed.tsx:830
 msgid "There was an issue fetching posts. Tap here to try again."
 msgstr ""
 
@@ -15778,9 +15809,12 @@ msgstr "Undo opt-out?"
 msgid "Undo repost"
 msgstr ""
 
+#. Accessibility label for the repost button when the post has been reposted
 #. Accessibility label for the repost button when the post has been reposted, verb followed by number of reposts and noun
+#. placeholder {0}: (post.repostCount ?? 0) + (post.quoteCount ?? 0)
 #. placeholder {0}: repostCount || 0
 #: src/components/PostControls/RepostButton.tsx:71
+#: src/components/ReelsFeed/ReelsActionRail.tsx:193
 msgid "Undo repost ({0, plural, one {# repost} other {# reposts}})"
 msgstr ""
 
@@ -15830,9 +15864,11 @@ msgstr ""
 msgid "Unlike"
 msgstr ""
 
+#. Accessibility label for the like button when the post has been liked
 #. Accessibility label for the like button when the post has been liked, verb followed by number of likes and noun
 #. placeholder {0}: post.likeCount || 0
 #: src/components/PostControls/index.tsx:248
+#: src/components/ReelsFeed/ReelsActionRail.tsx:135
 msgid "Unlike ({0, plural, one {# like} other {# likes}})"
 msgstr ""
 
@@ -15887,6 +15923,7 @@ msgid "Unmute thread"
 msgstr ""
 
 #: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/web-controls/VideoControls.tsx:333
+#: src/components/ReelsFeed/ReelsVideoItem.tsx:156
 msgid "Unmute video"
 msgstr ""
 
@@ -16420,6 +16457,10 @@ msgstr ""
 #: src/components/ProfileCard.tsx:146
 msgid "View {0}’s profile"
 msgstr "View {0}’s profile"
+
+#: src/components/ReelsFeed/ReelsVideoItem.tsx:196
+msgid "View {displayName}'s profile"
+msgstr "View {displayName}'s profile"
 
 #: src/components/dms/MessagesListHeader.tsx:119
 #: src/screens/Messages/ConversationSettings/MemberMenu.tsx:188
@@ -17499,6 +17540,10 @@ msgstr ""
 #: src/components/Lists.tsx:62
 msgid "You have reached the end"
 msgstr ""
+
+#: src/components/ReelsFeed/ReelsFeed.tsx:145
+msgid "You have seen all the videos"
+msgstr "You have seen all the videos"
 
 #: src/components/dialogs/EmailDialog/screens/Verify.tsx:188
 msgid "You have successfully verified your email address. You can close this dialog."

@@ -289,33 +289,19 @@ let FeedItemInner = ({
   }
 
   /*
-   * Standalone feed posts render as Liquid Drop cards: rounded, bordered and
-   * lifted off the background. Thread items keep the classic connected look
-   * so the reply line still reads as one conversation.
+   * Liquid: posts render in the classic full-width style, with no outline
+   * or card border around them (the user asked for no lines around posts).
+   * Thread items keep the connected look so the reply line still reads
+   * as one conversation.
    */
-  const isDropCard = !isThreadChild && !isThreadParent
   const outerStyles = [
     styles.outer,
-    ...(isDropCard
-      ? [
-          {
-            borderColor: pal.colors.border,
-            borderWidth: StyleSheet.hairlineWidth,
-            borderRadius: 16,
-            overflow: 'hidden' as const,
-            marginHorizontal: 12,
-            marginTop: 8,
-            paddingBottom: 8,
-          },
-        ]
-      : [
-          {
-            borderColor: pal.colors.border,
-            paddingBottom: isThreadLastChild ? 8 : undefined,
-            borderTopWidth:
-              hideTopBorder || isThreadChild ? 0 : StyleSheet.hairlineWidth,
-          },
-        ]),
+    {
+      borderColor: pal.colors.border,
+      paddingBottom: isThreadLastChild ? 8 : undefined,
+      borderTopWidth:
+        hideTopBorder || isThreadChild ? 0 : StyleSheet.hairlineWidth,
+    },
   ]
 
   /**

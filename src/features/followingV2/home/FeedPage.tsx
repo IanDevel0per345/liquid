@@ -42,6 +42,7 @@ import {
   isFollowingV2HomeDotEnabled,
 } from '#/features/followingV2/eligibility'
 import {app} from '#/lexicons'
+import {ReelsFeed} from '#/components/ReelsFeed/ReelsFeed'
 import {PostFeed, type PostFeedRef} from './PostFeed'
 import {type FeedDescriptor, type FeedParams} from './queries/postFeed'
 
@@ -154,25 +155,37 @@ export function FeedPage({
       dataSet={{nosnippet: isDiscoverFeed ? '' : undefined}}>
       <MainScrollProvider>
         <FeedFeedbackProvider value={feedFeedback}>
-          <PostFeed
-            testID={testID ? `${testID}-feed` : undefined}
-            enabled={isPageFocused || shouldPrefetch}
-            isActive={isPageFocused && isScreenFocused}
-            feed={feed}
-            feedParams={feedParams}
-            pollInterval={POLL_FREQ}
-            disablePoll={hasNew || !isPageFocused}
-            scrollElRef={scrollElRef}
-            onScrolledDownChange={setIsScrolledDown}
-            onHasNew={setHasNew}
-            renderEmptyState={renderEmptyState}
-            renderEndOfFeed={renderEndOfFeed}
-            headerOffset={headerOffset}
-            savedFeedConfig={savedFeedConfig}
-            isVideoFeed={isVideoFeed}
-            videoOnly={isReels}
-            ref={feedRef}
-          />
+          {isReels ? (
+            <ReelsFeed
+              feed={feed}
+              feedParams={feedParams}
+              feedInfo={feedInfo}
+              isPageFocused={isPageFocused}
+              enabled={isPageFocused || shouldPrefetch}
+              followingV2={true}
+              headerOffset={headerOffset}
+              renderEmptyState={renderEmptyState}
+            />
+          ) : (
+            <PostFeed
+              testID={testID ? `${testID}-feed` : undefined}
+              enabled={isPageFocused || shouldPrefetch}
+              isActive={isPageFocused && isScreenFocused}
+              feed={feed}
+              feedParams={feedParams}
+              pollInterval={POLL_FREQ}
+              disablePoll={hasNew || !isPageFocused}
+              scrollElRef={scrollElRef}
+              onScrolledDownChange={setIsScrolledDown}
+              onHasNew={setHasNew}
+              renderEmptyState={renderEmptyState}
+              renderEndOfFeed={renderEndOfFeed}
+              headerOffset={headerOffset}
+              savedFeedConfig={savedFeedConfig}
+              isVideoFeed={isVideoFeed}
+              ref={feedRef}
+            />
+          )}
         </FeedFeedbackProvider>
       </MainScrollProvider>
       {/*

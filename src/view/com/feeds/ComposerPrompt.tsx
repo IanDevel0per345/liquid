@@ -171,12 +171,6 @@ export function ComposerPrompt() {
         {
           paddingLeft: 18,
           paddingRight: 15,
-          borderColor: pal.colors.border,
-          borderWidth: StyleSheet.hairlineWidth,
-          borderRadius: 16,
-          overflow: 'hidden',
-          marginHorizontal: 12,
-          marginTop: 8,
         },
         a.py_md,
         native({
