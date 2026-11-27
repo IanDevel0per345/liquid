@@ -40,14 +40,19 @@ const circle2Keyframe = [
 export function AnimatedLikeIcon({
   isLiked,
   big,
+  size: sizeProp,
   hasBeenToggled,
 }: {
   isLiked: boolean
   big?: boolean
+  /**
+   * Explicit icon size in pixels. Defaults to 22 when `big`, 18 otherwise.
+   */
+  size?: number
   hasBeenToggled: boolean
 }) {
   const t = useTheme()
-  const size = big ? 22 : 18
+  const size = sizeProp ?? (big ? 22 : 18)
   const shouldAnimate = !useReducedMotion() && hasBeenToggled
   const prevIsLiked = useRef(isLiked)
 

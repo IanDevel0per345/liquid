@@ -202,6 +202,11 @@ export function ReelsVideoItem({
             a.flex_col,
             a.align_center,
             {right: 8, bottom: railBottom},
+            /*
+             * The icons are white on top of the video, so a soft shadow
+             * keeps them readable when the video behind them is bright.
+             */
+            web({filter: 'drop-shadow(0 1px 3px rgba(0,0,0,0.7))'}),
           ]}>
           <ReelsActionRail post={post} record={record} richText={richText} />
         </View>

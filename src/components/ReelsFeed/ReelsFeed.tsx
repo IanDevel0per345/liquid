@@ -13,7 +13,7 @@ import {type ModerationDecision} from '@bsky/sdk/moderation'
 import * as bsky from '#/types/bsky'
 import {IS_WEB} from '#/env'
 import {cleanError} from '#/lib/strings/errors'
-import {atoms as a} from '#/alf'
+import {atoms as a, web} from '#/alf'
 import {ListFooter} from '#/components/Lists'
 import {Text} from '#/components/Typography'
 import {List} from '#/view/com/util/List'
@@ -144,31 +144,20 @@ export function ReelsFeed({
   )
 
   /*
-   * On web the list itself does not scroll - the document does - so one
-   * scroll gesture would otherwise slide past several videos. While this
-   * page is focused, the document snaps to one video at a time, like
-   * TikTok. The 47px padding is the tab bar, which stays pinned at the
-   * top, so a snapped video lands just below it instead of under it.
+   * On web the list scrolls inside its own container (disableFullWindowScroll
+   * below), not the document, so the snap lives on the list itself, set
+   * through its style prop. That is what makes one gesture land on exactly
+   * one video, like TikTok, instead of sliding past several - and because
+   * each item is exactly as tall as the container, no sliver of the next
+   * or previous video ever peeks in. The old approach snapped the whole
+   * document with a 47px padding for the tab bar, but the tab bar scrolls
+   * away after the first video, so the padding left a 47px strip of the
+   * previous video showing at the top.
    */
-  useEffect(() => {
-    if (!IS_WEB || !isPageFocused) {
-      return
-    }
-    const root = document.documentElement
-    const prevSnapType = root.style.scrollSnapType
-    const prevPaddingTop = root.style.scrollPaddingTop
-    root.style.scrollSnapType = 'y mandatory'
-    root.style.scrollPaddingTop = '47px'
-    return () => {
-      root.style.scrollSnapType = prevSnapType
-      root.style.scrollPaddingTop = prevPaddingTop
-    }
-  }, [isPageFocused])
 
   /*
    * On web the list's viewability callback never fires (the animated
-   * FlatList swallows it), and the list itself does not scroll - the
-   * document does - so the current video is tracked with an
+   * FlatList swallows it), so the current video is tracked with an
    * IntersectionObserver on the items instead, the same idea the
    * native full-screen video screen uses with its scroll offset.
    * Items mount and unmount as the list virtualizes, so a
@@ -282,7 +271,16 @@ export function ReelsFeed({
 
   return (
     <FeedFeedbackProvider value={feedFeedback}>
-      <View style={[a.flex_1]}>
+      <View
+        style={[
+          a.flex_1,
+          /*
+           * Web: cap the wrapper at one screen so the list below cannot
+           * stretch it (and the document) to the height of every video.
+           * Native keeps the flex layout.
+           */
+          web({maxHeight: height, overflow: 'hidden'}),
+        ]}>
         <List
           ref={listRef}
           data={videos}
@@ -295,8 +293,35 @@ export function ReelsFeed({
           pagingEnabled={true}
           showsVerticalScrollIndicator={false}
           desktopFixedHeight={headerOffset ? headerOffset : true}
-          headerOffset={headerOffset}
-          style={{height}}
+          /*
+           * Web: the list is its own scroll container (it scrolls, the
+           * document does not), so one video fills it exactly and the
+           * tab bar above it never scrolls away. The snap and the
+           * overscroll containment live on the container itself.
+           * Native keeps the shared paging FlatList behavior.
+           */
+          disableFullWindowScroll={IS_WEB}
+          /*
+           * Web: no top padding inside the container - it is already
+           * sized to fit below the header, so padding would push the
+           * first video down and leave a gap at the top. Native keeps
+           * the header offset.
+           */
+          headerOffset={IS_WEB ? undefined : headerOffset}
+          style={[
+            {height},
+            web({
+              scrollSnapType: 'y mandatory',
+              overscrollBehavior: 'contain',
+              /*
+               * The list's own flex: 1 (from disableFullWindowScroll)
+               * would otherwise let it grow to the height of every
+               * video, since the page above it is content-sized on
+               * web. Cap it at one screen so it scrolls internally.
+               */
+              maxHeight: height,
+            }),
+          ]}
           onViewableItemsChanged={onViewableItemsChanged}
           viewabilityConfig={viewabilityConfig}
           onEndReached={() => {

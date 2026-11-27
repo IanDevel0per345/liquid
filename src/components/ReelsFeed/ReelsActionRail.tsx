@@ -153,6 +153,7 @@ export function ReelsActionRail({
         style={[a.flex_col, a.align_center, a.gap_2xs]}>
         <AnimatedLikeIcon
           isLiked={isLiked}
+          size={28}
           hasBeenToggled={hasLikeIconBeenToggled}
         />
         <CountWheel
