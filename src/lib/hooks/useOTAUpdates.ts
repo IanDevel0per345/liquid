@@ -522,7 +522,7 @@ export const splash = (scheme: 'light' | 'dark') => {
     image: RNImage.resolveAssetSource(source)!.uri,
     imageFullScreen: true,
     imageResizeMode: 'cover',
-    backgroundColor: scheme === 'light' ? '#006AFF' : '#002861',
+    backgroundColor: '#000000',
     spinner: {
       enabled: true,
       color: '#ffffff',
