@@ -1,10 +1,11 @@
 import {useCallback, useState} from 'react'
-import {Keyboard, Pressable, View} from 'react-native'
+import {Keyboard, Pressable, StyleSheet, View} from 'react-native'
 import {msg} from '@lingui/core/macro'
 import {useLingui} from '@lingui/react'
 import {Trans} from '@lingui/react/macro'
 
 import {useOpenComposer} from '#/lib/hooks/useOpenComposer'
+import {usePalette} from '#/lib/hooks/usePalette'
 import {
   useCameraPermission,
   usePhotoLibraryPermission,
@@ -26,6 +27,7 @@ import {IS_NATIVE} from '#/env'
 
 export function ComposerPrompt() {
   const t = useTheme()
+  const pal = usePalette('default')
   const ax = useAnalytics()
   const {_} = useLingui()
   const {openComposer} = useOpenComposer()
@@ -158,17 +160,24 @@ export function ComposerPrompt() {
     <Pressable
       onPress={onPress}
       accessibilityRole={IS_NATIVE ? 'button' : undefined} // In HTML, <button> cannot be a descendant of <button>.
-      accessibilityLabel={_(msg`Compose new post`)}
-      accessibilityHint={_(msg`Opens the post composer`)}
+      accessibilityLabel={_(msg`Compose new drop`)}
+      accessibilityHint={_(msg`Opens the drop composer`)}
       onPointerEnter={() => setHover(true)}
       onPointerLeave={() => setHover(false)}
       style={({pressed}) => [
         a.relative,
         a.flex_row,
         a.align_start,
+        t.atoms.bg_contrast_25,
         {
           paddingLeft: 18,
           paddingRight: 15,
+          borderColor: pal.colors.border,
+          borderWidth: StyleSheet.hairlineWidth,
+          borderRadius: 16,
+          overflow: 'hidden',
+          marginHorizontal: 12,
+          marginTop: 8,
         },
         a.py_md,
         native({
@@ -203,7 +212,7 @@ export function ComposerPrompt() {
             a.text_md,
             {includeFontPadding: false},
           ]}>
-          <Trans>What's up?</Trans>
+          <Trans>Share a drop...</Trans>
         </Text>
         <View style={[a.flex_row, a.gap_md]}>
           {IS_NATIVE && (

@@ -623,7 +623,7 @@ let SearchMenuItem = ({
           <MagnifyingGlassIcon style={[t.atoms.text]} width={iconWidth} />
         )
       }
-      label={l`Explore`}
+      label={l`Discover`}
       bold={isActive}
       onPress={onPress}
     />
@@ -649,7 +649,7 @@ let HomeMenuItem = ({
           <HomeIcon style={[t.atoms.text]} width={iconWidth} />
         )
       }
-      label={l`Home`}
+      label={l`Flow`}
       bold={isActive}
       onPress={onPress}
     />
@@ -675,7 +675,7 @@ let ChatMenuItem = ({
           <MessageIcon style={[t.atoms.text]} width={iconWidth} />
         )
       }
-      label={l`Chat`}
+      label={l`Direct`}
       bold={isActive}
       onPress={onPress}
     />

@@ -63,7 +63,7 @@ function Inner() {
         <View style={[a.flex_row, a.align_center, a.gap_xs, a.pb_md]}>
           <TrendingIcon width={16} height={16} fill={t.atoms.text.color} />
           <Text style={[a.flex_1, a.text_md, a.font_semi_bold]}>
-            <Trans>Trending</Trans>
+            <Trans>Pulse</Trans>
           </Text>
           {exploreTopicCount > DEFAULT_LIMIT ? (
             <Link label={l`See more trending topics`} to="/search">

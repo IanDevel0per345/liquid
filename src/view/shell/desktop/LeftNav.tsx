@@ -658,7 +658,7 @@ function ComposeBtn({minimal}: {minimal: boolean}) {
         <ButtonIcon icon={EditBigIcon} size={minimal ? 'lg' : 'sm'} />
         {!minimal && (
           <ButtonText>
-            <Trans context="action">New post</Trans>
+            <Trans context="action">New Drop</Trans>
           </ButtonText>
         )}
       </Button>
@@ -726,7 +726,7 @@ export function DesktopLeftNav({
       {hasSession && (
         <>
           <NavItem
-            label={l`Home`}
+            label={l`Flow`}
             href="/"
             navItem="home"
             onNavigateTab={onNavigateTab}
@@ -738,7 +738,7 @@ export function DesktopLeftNav({
             }}
           />
           <NavItem
-            label={l`Explore`}
+            label={l`Discover`}
             href="/search"
             navItem="search"
             onNavigateTab={onNavigateTab}
@@ -758,7 +758,7 @@ export function DesktopLeftNav({
             icons={{inactive: BellIcon, active: BellFilledIcon}}
           />
           <NavItem
-            label={l`Chat`}
+            label={l`Direct`}
             href="/messages"
             navItem="chat"
             onNavigateTab={onNavigateTab}

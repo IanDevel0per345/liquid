@@ -3,6 +3,7 @@ import Animated from 'react-native-reanimated'
 import {useSafeAreaInsets} from 'react-native-safe-area-context'
 import {LinearGradient} from 'expo-linear-gradient'
 import {msg} from '@lingui/core/macro'
+import {Trans} from '@lingui/react/macro'
 import {useLingui} from '@lingui/react'
 import {useNavigation} from '@react-navigation/native'
 
@@ -26,6 +27,7 @@ import {ButtonIcon} from '#/components/Button'
 import {Hashtag_Stroke2_Corner0_Rounded as FeedsIcon} from '#/components/icons/Hashtag'
 import * as Layout from '#/components/Layout'
 import {Link} from '#/components/Link'
+import {Text} from '#/components/Typography'
 import {useAnalytics} from '#/analytics'
 import {IS_DEV, IS_LIQUID_GLASS, IS_NATIVE} from '#/env'
 
@@ -91,7 +93,18 @@ export function HomeHeaderLayoutMobile({
                   emitSoftReset()
                 }
               }}>
-              <Logo width={30} />
+              <View style={[a.flex_row, a.align_center, a.gap_xs]}>
+                <Logo width={30} />
+                <Text
+                  style={[
+                    a.text_xl,
+                    a.font_bold,
+                    t.atoms.text,
+                    {letterSpacing: -0.5},
+                  ]}>
+                  <Trans>Flow</Trans>
+                </Text>
+              </View>
             </PressableScale>
           </View>
 

@@ -1,6 +1,7 @@
 import {type JSX} from 'react'
 import {View} from 'react-native'
 import {msg} from '@lingui/core/macro'
+import {Trans} from '@lingui/react/macro'
 import {useLingui} from '@lingui/react'
 
 import {HITSLOP_10} from '#/lib/constants'
@@ -14,6 +15,7 @@ import {ButtonIcon} from '#/components/Button'
 import {Hashtag_Stroke2_Corner0_Rounded as FeedsIcon} from '#/components/icons/Hashtag'
 import * as Layout from '#/components/Layout'
 import {Link} from '#/components/Link'
+import {Text} from '#/components/Typography'
 import {useAnalytics} from '#/analytics'
 
 export function HomeHeaderLayout(props: {
@@ -51,7 +53,18 @@ function HomeHeaderLayoutDesktopAndTablet({
             style={[a.flex_row, a.align_center, gutters, a.pt_md, t.atoms.bg]}>
             <View style={{width: 34}} />
             <View style={[a.flex_1, a.align_center, a.justify_center]}>
-              <Logo width={logoVariant === 'kawaii' ? 60 : 28} />
+              <View style={[a.flex_row, a.align_center, a.gap_xs]}>
+                <Logo width={logoVariant === 'kawaii' ? 60 : 28} />
+                <Text
+                  style={[
+                    a.text_xl,
+                    a.font_bold,
+                    t.atoms.text,
+                    {letterSpacing: -0.5},
+                  ]}>
+                  <Trans>Flow</Trans>
+                </Text>
+              </View>
             </View>
             <Link
               to="/feeds"

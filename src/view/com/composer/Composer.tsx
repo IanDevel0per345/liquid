@@ -1679,7 +1679,7 @@ let ComposerPost = memo(function ComposerPost({
     ? isFirstPost
       ? l`Write your reply`
       : l`Add another post`
-    : l`What's up?`
+    : l`Share a drop...`
   const discardPromptControl = Prompt.usePromptControl()
 
   const dispatchPost = useCallback(

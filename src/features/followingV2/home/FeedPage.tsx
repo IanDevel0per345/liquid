@@ -189,7 +189,7 @@ export function FeedPage({
           onPress={onPressCompose}
           icon={<EditBigIcon size="lg" fill={t.palette.white} />}
           accessibilityRole="button"
-          accessibilityLabel={_(msg({message: `New post`, context: 'action'}))}
+          accessibilityLabel={_(msg({message: `New Drop`, context: 'action'}))}
           accessibilityHint=""
         />
       )}
