@@ -204,9 +204,9 @@ msgstr ""
 
 #. placeholder {0}: numUnreadMessages.numUnread ?? 0
 #. placeholder {0}: numUnreadNotifications ?? 0
-#: src/view/shell/bottom-bar/BottomBar.tsx:255
-#: src/view/shell/bottom-bar/BottomBar.tsx:287
-#: src/view/shell/Drawer.tsx:624
+#: src/view/shell/bottom-bar/BottomBar.tsx:259
+#: src/view/shell/bottom-bar/BottomBar.tsx:292
+#: src/view/shell/Drawer.tsx:709
 msgid "{0, plural, one {# unread item} other {# unread items}}"
 msgstr ""
 
@@ -402,7 +402,7 @@ msgstr "{0} tab, selected"
 
 #. Accessibility hint for the bottom bar chat icon when the number of unread messages exceeds the cap, with the + symbol already included – for example, 99+ unread items
 #. placeholder {0}: numUnreadMessages.numUnread
-#: src/view/shell/bottom-bar/BottomBar.tsx:250
+#: src/view/shell/bottom-bar/BottomBar.tsx:254
 msgid "{0} unread items"
 msgstr "{0} unread items"
 
@@ -495,7 +495,7 @@ msgstr "{0}/{imageCount}"
 #: src/screens/Messages/components/InboxRequests.tsx:55
 #: src/screens/Settings/components/SettingsList.tsx:328
 #: src/view/shell/desktop/LeftNav.tsx:698
-#: src/view/shell/Drawer.tsx:756
+#: src/view/shell/Drawer.tsx:841
 msgid "{0}+"
 msgstr "{0}+"
 
@@ -752,7 +752,7 @@ msgid "{joinedAllTimeCount, plural, other {# users have}} joined!"
 msgstr ""
 
 #: src/view/shell/desktop/LeftNav.tsx:454
-#: src/view/shell/Drawer.tsx:794
+#: src/view/shell/Drawer.tsx:879
 msgid "{label}, Beta"
 msgstr "{label}, Beta"
 
@@ -926,7 +926,7 @@ msgstr "{name}'s favorite feeds and people - join me!"
 msgid "{name}’s Starter Pack"
 msgstr "{name}’s Starter Pack"
 
-#: src/view/shell/bottom-bar/BottomBarWeb.tsx:342
+#: src/view/shell/bottom-bar/BottomBarWeb.tsx:357
 msgid "{notificationCount, plural, one {# unread item} other {# unread items}}"
 msgstr ""
 
@@ -1024,7 +1024,7 @@ msgid "{total, plural, one {# photo} other {# photos}}"
 msgstr "{total, plural, one {# photo} other {# photos}}"
 
 #: src/screens/Settings/Settings.tsx:205
-#: src/view/shell/Drawer.tsx:771
+#: src/view/shell/Drawer.tsx:856
 msgid "{unreadCount, plural, one {# unread update} other {# unread updates}}"
 msgstr "{unreadCount, plural, one {# unread update} other {# unread updates}}"
 
@@ -1186,13 +1186,13 @@ msgstr "<0>{0}, </0><1>{1}, </1>and {2, plural, one {# other} other {# others}} 
 
 #. placeholder {0}: formatCount(i18n, profile?.followersCount ?? 0)
 #. placeholder {1}: profile?.followersCount || 0
-#: src/view/shell/Drawer.tsx:182
+#: src/view/shell/Drawer.tsx:196
 msgid "<0>{0}</0> {1, plural, one {follower} other {followers}}"
 msgstr ""
 
 #. placeholder {0}: formatCount(i18n, profile?.followsCount ?? 0)
 #. placeholder {1}: profile?.followsCount || 0
-#: src/view/shell/Drawer.tsx:193
+#: src/view/shell/Drawer.tsx:207
 msgid "<0>{0}</0> {1, plural, one {following} other {following}}"
 msgstr ""
 
@@ -1720,7 +1720,7 @@ msgstr "Add filter"
 msgid "Add group chat members"
 msgstr "Add group chat members"
 
-#: src/view/com/feeds/ComposerPrompt.tsx:237
+#: src/view/com/feeds/ComposerPrompt.tsx:246
 msgid "Add image"
 msgstr ""
 
@@ -2040,7 +2040,7 @@ msgstr ""
 msgid "Already have a code?"
 msgstr ""
 
-#: src/components/WelcomeModal.tsx:191
+#: src/components/WelcomeModal.tsx:178
 msgid "Already have an account?"
 msgstr ""
 
@@ -2572,7 +2572,7 @@ msgstr "AT Protocol FAQ"
 #: src/Navigation.tsx:195
 #: src/screens/Atmosphere/index.tsx:78
 #: src/view/shell/desktop/LeftNav.tsx:774
-#: src/view/shell/Drawer.tsx:649
+#: src/view/shell/Drawer.tsx:734
 msgid "Atmosphere"
 msgstr "Atmosphere"
 
@@ -3385,9 +3385,7 @@ msgstr "Channel"
 
 #: src/lib/hooks/useNotificationHandler.ts:134
 #: src/Navigation.tsx:560
-#: src/view/shell/bottom-bar/BottomBar.tsx:246
-#: src/view/shell/desktop/LeftNav.tsx:761
-#: src/view/shell/Drawer.tsx:593
+#: src/view/shell/bottom-bar/BottomBar.tsx:250
 msgid "Chat"
 msgstr ""
 
@@ -3821,7 +3819,7 @@ msgstr "Close the incoming requests banner"
 msgid "Close this dialog"
 msgstr ""
 
-#: src/components/WelcomeModal.tsx:216
+#: src/components/WelcomeModal.tsx:203
 msgid "Close welcome modal"
 msgstr ""
 
@@ -3881,8 +3879,11 @@ msgstr ""
 msgid "Complete the challenge"
 msgstr ""
 
+#: src/view/com/feeds/ComposerPrompt.tsx:163
+msgid "Compose new drop"
+msgstr "Compose new drop"
+
 #: src/lib/hotkeys/index.tsx:66
-#: src/view/com/feeds/ComposerPrompt.tsx:161
 #: src/view/shell/desktop/LeftNav.tsx:653
 msgid "Compose new post"
 msgstr ""
@@ -4476,16 +4477,16 @@ msgstr ""
 msgid "Create a Starter Pack for me"
 msgstr "Create a Starter Pack for me"
 
-#: src/components/WelcomeModal.tsx:157
-#: src/components/WelcomeModal.tsx:165
+#: src/components/WelcomeModal.tsx:145
+#: src/components/WelcomeModal.tsx:152
 #: src/screens/Messages/JoinRequest.tsx:314
 #: src/screens/Signup/index.tsx:139
 #: src/view/com/auth/NativeSplashScreen.tsx:158
 #: src/view/com/auth/SplashScreen.web.tsx:116
-#: src/view/shell/bottom-bar/BottomBar.tsx:355
-#: src/view/shell/bottom-bar/BottomBar.tsx:359
-#: src/view/shell/bottom-bar/BottomBarWeb.tsx:248
-#: src/view/shell/bottom-bar/BottomBarWeb.tsx:253
+#: src/view/shell/bottom-bar/BottomBar.tsx:361
+#: src/view/shell/bottom-bar/BottomBar.tsx:365
+#: src/view/shell/bottom-bar/BottomBarWeb.tsx:263
+#: src/view/shell/bottom-bar/BottomBarWeb.tsx:268
 #: src/view/shell/NavSignupCard.tsx:48
 #: src/view/shell/NavSignupCard.tsx:53
 msgid "Create account"
@@ -4870,6 +4871,11 @@ msgstr "Dialog: Set search filters"
 msgid "Dim"
 msgstr ""
 
+#: src/view/shell/desktop/LeftNav.tsx:761
+#: src/view/shell/Drawer.tsx:678
+msgid "Direct"
+msgstr "Direct"
+
 #: src/screens/ModerationInbox/components/util/reportSubjectLabel.ts:24
 msgid "Direct message"
 msgstr "Direct message"
@@ -4961,11 +4967,8 @@ msgid "Disconnect Germ DM"
 msgstr ""
 
 #: src/screens/Atmosphere/index.tsx:47
-msgid "Discover"
-msgstr "Discover"
-
-#: src/lib/strings/feed-names.ts:16
-msgctxt "feed-name"
+#: src/view/shell/desktop/LeftNav.tsx:741
+#: src/view/shell/Drawer.tsx:626
 msgid "Discover"
 msgstr "Discover"
 
@@ -5782,16 +5785,14 @@ msgstr ""
 msgid "Explicit sexual images."
 msgstr ""
 
-#: src/Navigation.tsx:934
+#: src/Navigation.tsx:942
 #: src/screens/Atmosphere/index.tsx:50
 #: src/screens/Search/Shell.tsx:573
-#: src/view/shell/desktop/LeftNav.tsx:741
-#: src/view/shell/Drawer.tsx:541
 msgid "Explore"
 msgstr ""
 
-#: src/components/WelcomeModal.tsx:170
-#: src/components/WelcomeModal.tsx:179
+#: src/components/WelcomeModal.tsx:157
+#: src/components/WelcomeModal.tsx:166
 msgid "Explore the app"
 msgstr ""
 
@@ -6011,13 +6012,13 @@ msgid "Failed to lock group chat"
 msgstr "Failed to lock group chat"
 
 #: src/screens/Messages/ChatList.tsx:636
-#: src/view/shell/bottom-bar/BottomBar.tsx:451
+#: src/view/shell/bottom-bar/BottomBar.tsx:459
 msgid "Failed to mark all chats as read"
 msgstr "Failed to mark all chats as read"
 
 #: src/screens/Messages/ChatList.tsx:645
 #: src/screens/Messages/Inbox.tsx:310
-#: src/view/shell/bottom-bar/BottomBar.tsx:460
+#: src/view/shell/bottom-bar/BottomBar.tsx:468
 msgid "Failed to mark all requests as read"
 msgstr ""
 
@@ -6266,7 +6267,7 @@ msgstr ""
 
 #: src/view/shell/desktop/RightNav.tsx:109
 #: src/view/shell/desktop/RightNav.tsx:110
-#: src/view/shell/Drawer.tsx:494
+#: src/view/shell/Drawer.tsx:539
 msgid "Feedback"
 msgstr ""
 
@@ -6287,7 +6288,7 @@ msgstr ""
 #: src/view/screens/Feeds.tsx:505
 #: src/view/screens/Profile.tsx:274
 #: src/view/shell/desktop/LeftNav.tsx:788
-#: src/view/shell/Drawer.tsx:675
+#: src/view/shell/Drawer.tsx:760
 msgid "Feeds"
 msgstr ""
 
@@ -6462,6 +6463,13 @@ msgstr ""
 msgctxt "Name of app icon variant"
 msgid "Flat White"
 msgstr ""
+
+#: src/view/com/home/HomeHeaderLayout.web.tsx:65
+#: src/view/com/home/HomeHeaderLayoutMobile.tsx:105
+#: src/view/shell/desktop/LeftNav.tsx:729
+#: src/view/shell/Drawer.tsx:652
+msgid "Flow"
+msgstr "Flow"
 
 #: src/components/contacts/components/OTPInput.tsx:55
 msgid "Focus code input"
@@ -6694,6 +6702,11 @@ msgstr ""
 msgid "For the best experience, we recommend using the theme font."
 msgstr ""
 
+#: src/lib/strings/feed-names.ts:16
+msgctxt "feed-name"
+msgid "For you"
+msgstr "For you"
+
 #: src/components/ProgressGuide/FollowDialog.tsx:131
 #: src/screens/Onboarding/StepSuggestedAccounts/index.tsx:353
 #: src/screens/Search/modules/ExploreSuggestedAccounts.tsx:88
@@ -6817,7 +6830,7 @@ msgstr ""
 msgid "Get early access to experimental features we’re testing."
 msgstr "Get early access to experimental features we’re testing."
 
-#: src/view/shell/Drawer.tsx:498
+#: src/view/shell/Drawer.tsx:543
 msgid "Get help"
 msgstr ""
 
@@ -7242,7 +7255,7 @@ msgstr ""
 #: src/screens/Settings/Settings.tsx:281
 #: src/view/shell/desktop/RightNav.tsx:130
 #: src/view/shell/desktop/RightNav.tsx:133
-#: src/view/shell/Drawer.tsx:507
+#: src/view/shell/Drawer.tsx:552
 msgid "Help"
 msgstr ""
 
@@ -7423,11 +7436,9 @@ msgstr ""
 msgid "Hold up! We’re gradually giving access to video, and you’re still waiting in line. Check back soon!"
 msgstr ""
 
-#: src/Navigation.tsx:929
-#: src/Navigation.tsx:950
-#: src/view/shell/bottom-bar/BottomBar.tsx:200
-#: src/view/shell/desktop/LeftNav.tsx:729
-#: src/view/shell/Drawer.tsx:567
+#: src/Navigation.tsx:937
+#: src/Navigation.tsx:958
+#: src/view/shell/bottom-bar/BottomBar.tsx:202
 msgid "Home"
 msgstr ""
 
@@ -7860,7 +7871,7 @@ msgstr ""
 
 #: src/screens/Profile/Header/ProfileHeaderLabeler.tsx:346
 #: src/screens/Profile/Header/ProfileHeaderStandard.tsx:373
-#: src/view/shell/Drawer.tsx:150
+#: src/view/shell/Drawer.tsx:164
 msgid "Invite friends"
 msgstr "Invite friends"
 
@@ -8260,6 +8271,10 @@ msgstr ""
 msgid "Let's go!"
 msgstr ""
 
+#: src/components/WelcomeModal.tsx:130
+msgid "Life flows here."
+msgstr "Life flows here."
+
 #: src/components/dialogs/Embed.tsx:160
 #: src/components/dialogs/Embed.tsx:162
 #: src/screens/Settings/AppearanceSettings.tsx:87
@@ -8513,7 +8528,7 @@ msgstr ""
 #: src/view/screens/Profile.tsx:268
 #: src/view/screens/Profile.tsx:276
 #: src/view/shell/desktop/LeftNav.tsx:796
-#: src/view/shell/Drawer.tsx:690
+#: src/view/shell/Drawer.tsx:775
 msgid "Lists"
 msgstr ""
 
@@ -8693,7 +8708,7 @@ msgid "Logo by @sawaratsuki.bsky.social"
 msgstr ""
 
 #: src/view/shell/desktop/RightNav.tsx:139
-#: src/view/shell/Drawer.tsx:890
+#: src/view/shell/Drawer.tsx:975
 msgid "Logo by <0>@sawaratsuki.bsky.social</0>"
 msgstr ""
 
@@ -8786,8 +8801,8 @@ msgstr ""
 
 #: src/screens/Messages/ChatList.tsx:655
 #: src/screens/Messages/ChatList.tsx:659
-#: src/view/shell/bottom-bar/BottomBar.tsx:469
-#: src/view/shell/bottom-bar/BottomBar.tsx:473
+#: src/view/shell/bottom-bar/BottomBar.tsx:477
+#: src/view/shell/bottom-bar/BottomBar.tsx:481
 msgid "Mark all chats as read"
 msgstr "Mark all chats as read"
 
@@ -8797,8 +8812,8 @@ msgstr "Mark all reports as read"
 
 #: src/screens/Messages/ChatList.tsx:663
 #: src/screens/Messages/ChatList.tsx:667
-#: src/view/shell/bottom-bar/BottomBar.tsx:477
-#: src/view/shell/bottom-bar/BottomBar.tsx:481
+#: src/view/shell/bottom-bar/BottomBar.tsx:485
+#: src/view/shell/bottom-bar/BottomBar.tsx:489
 msgid "Mark all requests as read"
 msgstr "Mark all requests as read"
 
@@ -8812,12 +8827,12 @@ msgid "Marked all as read"
 msgstr ""
 
 #: src/screens/Messages/ChatList.tsx:633
-#: src/view/shell/bottom-bar/BottomBar.tsx:448
+#: src/view/shell/bottom-bar/BottomBar.tsx:456
 msgid "Marked all chats as read"
 msgstr "Marked all chats as read"
 
 #: src/screens/Messages/ChatList.tsx:642
-#: src/view/shell/bottom-bar/BottomBar.tsx:457
+#: src/view/shell/bottom-bar/BottomBar.tsx:465
 msgid "Marked all requests as read"
 msgstr "Marked all requests as read"
 
@@ -8958,7 +8973,7 @@ msgstr ""
 
 #. Share target that opens the iPhone’s Messages app
 #: src/components/ShareDialog/SharePlatformIcon.tsx:173
-#: src/Navigation.tsx:944
+#: src/Navigation.tsx:952
 msgid "Messages"
 msgstr ""
 
@@ -9290,7 +9305,7 @@ msgstr "Navigate to Starter Pack"
 msgid "Navigates to the next screen"
 msgstr ""
 
-#: src/view/shell/Drawer.tsx:121
+#: src/view/shell/Drawer.tsx:135
 msgid "Navigates to your profile"
 msgstr ""
 
@@ -9354,6 +9369,12 @@ msgstr "New chat with {0} and {1}"
 #: src/screens/Messages/components/MessagesListGroupInfoPanel.tsx:74
 msgid "New chat with {0}, {1}, and {memberCount, plural, one {{memberCount} more} other {{memberCount} more}}."
 msgstr "New chat with {0}, {1}, and {memberCount, plural, one {{memberCount} more} other {{memberCount} more}}."
+
+#: src/features/followingV2/home/FeedPage.tsx:192
+#: src/view/shell/desktop/LeftNav.tsx:661
+msgctxt "action"
+msgid "New Drop"
+msgstr "New Drop"
 
 #: src/components/dialogs/EmailDialog/screens/Update.tsx:219
 msgid "New email address"
@@ -9427,10 +9448,8 @@ msgstr ""
 msgid "New post"
 msgstr ""
 
-#: src/features/followingV2/home/FeedPage.tsx:192
 #: src/screens/Notifications/index.tsx:84
 #: src/view/com/feeds/FeedPage.tsx:191
-#: src/view/shell/desktop/LeftNav.tsx:661
 msgctxt "action"
 msgid "New post"
 msgstr ""
@@ -9921,16 +9940,16 @@ msgid "Notification sounds"
 msgstr ""
 
 #: src/Navigation.tsx:586
-#: src/Navigation.tsx:939
+#: src/Navigation.tsx:947
 #: src/screens/Messages/Settings.tsx:255
 #: src/screens/Notifications/ActivityList.tsx:29
 #: src/screens/Notifications/index.tsx:656
 #: src/screens/Settings/NotificationSettings/ActivityNotificationSettings.tsx:93
 #: src/screens/Settings/Settings.tsx:219
 #: src/screens/Settings/Settings.tsx:222
-#: src/view/shell/bottom-bar/BottomBar.tsx:283
+#: src/view/shell/bottom-bar/BottomBar.tsx:288
 #: src/view/shell/desktop/LeftNav.tsx:752
-#: src/view/shell/Drawer.tsx:620
+#: src/view/shell/Drawer.tsx:705
 msgid "Notifications"
 msgstr ""
 
@@ -10154,7 +10173,7 @@ msgstr "Open advanced search options"
 msgid "Open avatar creator"
 msgstr ""
 
-#: src/view/com/feeds/ComposerPrompt.tsx:215
+#: src/view/com/feeds/ComposerPrompt.tsx:224
 msgid "Open camera"
 msgstr ""
 
@@ -10379,7 +10398,7 @@ msgstr ""
 msgid "Opens composer"
 msgstr ""
 
-#: src/view/com/feeds/ComposerPrompt.tsx:216
+#: src/view/com/feeds/ComposerPrompt.tsx:225
 msgid "Opens device camera"
 msgstr ""
 
@@ -10408,7 +10427,7 @@ msgstr "Opens full image"
 msgid "Opens helpdesk in browser"
 msgstr ""
 
-#: src/view/com/feeds/ComposerPrompt.tsx:238
+#: src/view/com/feeds/ComposerPrompt.tsx:247
 msgid "Opens image picker"
 msgstr ""
 
@@ -10429,6 +10448,10 @@ msgstr ""
 msgid "Opens profile"
 msgstr "Opens profile"
 
+#: src/view/com/feeds/ComposerPrompt.tsx:164
+msgid "Opens the drop composer"
+msgstr "Opens the drop composer"
+
 #: src/features/inviteFriends/components/FollowersPromoBanner.tsx:53
 msgid "Opens the find and invite friends settings"
 msgstr "Opens the find and invite friends settings"
@@ -10438,7 +10461,7 @@ msgstr "Opens the find and invite friends settings"
 msgid "Opens the GIF picker dialog"
 msgstr "Opens the GIF picker dialog"
 
-#: src/view/shell/Drawer.tsx:151
+#: src/view/shell/Drawer.tsx:165
 msgid "Opens the invite friends sheet to share your profile"
 msgstr "Opens the invite friends sheet to share your profile"
 
@@ -10447,10 +10470,6 @@ msgstr "Opens the invite friends sheet to share your profile"
 #: src/screens/Atmosphere/components/PhotoCard.tsx:82
 msgid "Opens the photos in a dialog"
 msgstr "Opens the photos in a dialog"
-
-#: src/view/com/feeds/ComposerPrompt.tsx:162
-msgid "Opens the post composer"
-msgstr ""
 
 #: src/view/com/composer/drafts/DraftItem.tsx:71
 msgid "Opens this draft in the composer"
@@ -11314,8 +11333,8 @@ msgstr ""
 #: src/screens/Settings/AboutSettings.tsx:103
 #: src/screens/Settings/AboutSettings.tsx:106
 #: src/view/screens/PrivacyPolicy.tsx:25
-#: src/view/shell/Drawer.tsx:885
-#: src/view/shell/Drawer.tsx:886
+#: src/view/shell/Drawer.tsx:970
+#: src/view/shell/Drawer.tsx:971
 msgid "Privacy Policy"
 msgstr ""
 
@@ -11343,10 +11362,10 @@ msgstr "Production image adapter"
 msgid "profile"
 msgstr ""
 
-#: src/view/shell/bottom-bar/BottomBar.tsx:326
+#: src/view/shell/bottom-bar/BottomBar.tsx:332
 #: src/view/shell/desktop/LeftNav.tsx:812
-#: src/view/shell/Drawer.tsx:120
-#: src/view/shell/Drawer.tsx:741
+#: src/view/shell/Drawer.tsx:134
+#: src/view/shell/Drawer.tsx:826
 msgid "Profile"
 msgstr ""
 
@@ -11418,6 +11437,10 @@ msgstr ""
 #: src/view/com/composer/Composer.tsx:1946
 msgid "Publish reply"
 msgstr ""
+
+#: src/view/shell/desktop/SidebarTrendingTopics.tsx:66
+msgid "Pulse"
+msgstr "Pulse"
 
 #: src/screens/Settings/NotificationSettings/components/SettingPreview.tsx:31
 msgid "Push"
@@ -11577,14 +11600,6 @@ msgstr ""
 #: src/screens/Signup/StepInfo/Policies.tsx:46
 #: src/screens/Signup/StepInfo/Policies.tsx:66
 msgid "Read the Bluesky Terms of Service"
-msgstr ""
-
-#: src/components/WelcomeModal.tsx:148
-msgid "Real conversations."
-msgstr ""
-
-#: src/components/WelcomeModal.tsx:146
-msgid "Real people."
 msgstr ""
 
 #: src/screens/ModerationInbox/Notice.tsx:497
@@ -12642,7 +12657,7 @@ msgid "Saved"
 msgstr "Saved"
 
 #: src/view/shell/desktop/LeftNav.tsx:804
-#: src/view/shell/Drawer.tsx:716
+#: src/view/shell/Drawer.tsx:801
 msgctxt "link to bookmarks screen"
 msgid "Saved"
 msgstr ""
@@ -12728,7 +12743,7 @@ msgstr ""
 #: src/screens/Search/Shell.tsx:573
 #: src/screens/Search/Shell.tsx:636
 #: src/screens/Search/Shell.tsx:778
-#: src/view/shell/bottom-bar/BottomBar.tsx:220
+#: src/view/shell/bottom-bar/BottomBar.tsx:223
 msgid "Search"
 msgstr ""
 
@@ -13130,7 +13145,7 @@ msgstr ""
 msgid "Send error report"
 msgstr "Send error report"
 
-#: src/view/shell/Drawer.tsx:487
+#: src/view/shell/Drawer.tsx:532
 msgid "Send feedback"
 msgstr ""
 
@@ -13232,7 +13247,7 @@ msgstr ""
 #: src/Navigation.tsx:266
 #: src/screens/Settings/Settings.tsx:111
 #: src/view/shell/desktop/LeftNav.tsx:820
-#: src/view/shell/Drawer.tsx:767
+#: src/view/shell/Drawer.tsx:852
 msgid "Settings"
 msgstr ""
 
@@ -13316,6 +13331,11 @@ msgstr ""
 #: src/screens/Topic.tsx:91
 msgid "Share"
 msgstr ""
+
+#: src/view/com/composer/Composer.tsx:1682
+#: src/view/com/feeds/ComposerPrompt.tsx:215
+msgid "Share a drop..."
+msgstr "Share a drop..."
 
 #: src/ageAssurance/useVerificationFlow.ts:62
 msgid "Share age range"
@@ -13630,8 +13650,8 @@ msgstr ""
 
 #: src/components/dialogs/Signin.tsx:98
 #: src/components/dialogs/Signin.tsx:100
-#: src/components/WelcomeModal.tsx:197
-#: src/components/WelcomeModal.tsx:208
+#: src/components/WelcomeModal.tsx:184
+#: src/components/WelcomeModal.tsx:195
 #: src/screens/Hashtag.tsx:233
 #: src/screens/Login/index.tsx:143
 #: src/screens/Login/index.tsx:165
@@ -13645,10 +13665,10 @@ msgstr ""
 #: src/view/com/auth/NativeSplashScreen.tsx:194
 #: src/view/com/auth/SplashScreen.web.tsx:122
 #: src/view/com/auth/SplashScreen.web.tsx:130
-#: src/view/shell/bottom-bar/BottomBar.tsx:364
-#: src/view/shell/bottom-bar/BottomBar.tsx:368
-#: src/view/shell/bottom-bar/BottomBarWeb.tsx:258
-#: src/view/shell/bottom-bar/BottomBarWeb.tsx:263
+#: src/view/shell/bottom-bar/BottomBar.tsx:370
+#: src/view/shell/bottom-bar/BottomBar.tsx:374
+#: src/view/shell/bottom-bar/BottomBarWeb.tsx:273
+#: src/view/shell/bottom-bar/BottomBarWeb.tsx:278
 #: src/view/shell/NavSignupCard.tsx:58
 #: src/view/shell/NavSignupCard.tsx:63
 msgid "Sign in"
@@ -13802,10 +13822,6 @@ msgstr ""
 #: src/screens/Atmosphere/components/appCategories.ts:14
 msgid "Social"
 msgstr "Social"
-
-#: src/components/WelcomeModal.tsx:150
-msgid "Social media you control."
-msgstr ""
 
 #. Name for a feature flag
 #: src/analytics/features/index.ts:96
@@ -14485,8 +14501,8 @@ msgstr ""
 #: src/screens/Settings/AboutSettings.tsx:95
 #: src/screens/Settings/AboutSettings.tsx:98
 #: src/view/screens/TermsOfService.tsx:25
-#: src/view/shell/Drawer.tsx:878
-#: src/view/shell/Drawer.tsx:880
+#: src/view/shell/Drawer.tsx:963
+#: src/view/shell/Drawer.tsx:965
 msgid "Terms of Service"
 msgstr ""
 
@@ -14799,7 +14815,7 @@ msgstr ""
 
 #: src/features/followingV2/home/PostFeed.tsx:1104
 #: src/screens/Search/Explore.tsx:1052
-#: src/view/com/posts/PostFeed.tsx:828
+#: src/view/com/posts/PostFeed.tsx:830
 msgid "There was an issue fetching posts. Tap here to try again."
 msgstr ""
 
@@ -15351,6 +15367,10 @@ msgstr ""
 msgid "This will remove your post from this quote post for all users, and replace it with a placeholder."
 msgstr ""
 
+#: src/components/WelcomeModal.tsx:138
+msgid "Thoughts and moments, in the same flow."
+msgstr "Thoughts and moments, in the same flow."
+
 #: src/screens/PostThread/components/HeaderDropdown.tsx:25
 #: src/screens/PostThread/components/HeaderDropdown.tsx:28
 msgid "Thread options"
@@ -15514,7 +15534,6 @@ msgstr ""
 #: src/components/interstitials/FeedTrendingTopics.tsx:99
 #: src/features/trendingWidget/Sync.native.tsx:41
 #: src/screens/Search/modules/ExploreTrendingTopics.tsx:91
-#: src/view/shell/desktop/SidebarTrendingTopics.tsx:66
 msgid "Trending"
 msgstr ""
 
@@ -16613,8 +16632,8 @@ msgstr ""
 msgid "View your default post interaction settings"
 msgstr ""
 
-#: src/view/com/home/HomeHeaderLayout.web.tsx:59
-#: src/view/com/home/HomeHeaderLayoutMobile.tsx:104
+#: src/view/com/home/HomeHeaderLayout.web.tsx:72
+#: src/view/com/home/HomeHeaderLayoutMobile.tsx:117
 msgid "View your feeds and explore more"
 msgstr ""
 
@@ -17010,8 +17029,6 @@ msgid "what’s up"
 msgstr "what’s up"
 
 #: src/view/com/auth/SplashScreen.web.tsx:98
-#: src/view/com/composer/Composer.tsx:1682
-#: src/view/com/feeds/ComposerPrompt.tsx:206
 msgid "What's up?"
 msgstr ""
 
