@@ -116,10 +116,13 @@ export function ReelsVideoItem({
           /*
            * Web: each video is a snap point, so one scroll gesture lands
            * on exactly one video, like TikTok, instead of sliding past
-           * several. The snap itself is turned on by ReelsFeed while
-           * this page is focused.
+           * several. `scroll-snap-stop: always` forces the browser to
+           * stop at every snap point, so even a fast fling - up or down -
+           * can never skip past a video and show a stack of them at once.
+           * The snap itself is turned on by ReelsFeed while this page
+           * is focused.
            */
-          web({scrollSnapAlign: 'start'}),
+          web({scrollSnapAlign: 'start', scrollSnapStop: 'always'}),
         ]}>
         {shouldBlur ? (
           <View style={[a.flex_1, a.align_center, a.justify_center]}>
