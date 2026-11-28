@@ -53,6 +53,10 @@ import {
   Message_Stroke2_Corner0_Rounded as Message,
   Message_Stroke2_Corner0_Rounded_Filled as MessageFilled,
 } from '#/components/icons/Message'
+import {
+  Play_Filled_Corner0_Rounded as PlayFilled,
+  Play_Stroke2_Corner0_Rounded as Play,
+} from '#/components/icons/Play'
 import * as Menu from '#/components/Menu'
 import * as Toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
@@ -70,8 +74,14 @@ export function BottomBar({navigation}: BottomTabBarProps) {
   const ax = useAnalytics()
   const safeAreaInsets = useSafeAreaInsets()
   const {footerHeight} = useShellLayout()
-  const {isAtHome, isAtSearch, isAtNotifications, isAtMyProfile, isAtMessages} =
-    useNavigationTabState()
+  const {
+    isAtHome,
+    isAtSearch,
+    isAtReels,
+    isAtNotifications,
+    isAtMyProfile,
+    isAtMessages,
+  } = useNavigationTabState()
   const numUnreadNotifications = useUnreadNotifications()
   const numUnreadMessages = useUnreadMessageCount()
   const hasHomeBadge = useHomeBadge()
@@ -135,6 +145,7 @@ export function BottomBar({navigation}: BottomTabBarProps) {
   )
   const onPressHome = useCallback(() => onPressTab('Home'), [onPressTab])
   const onPressSearch = useCallback(() => onPressTab('Search'), [onPressTab])
+  const onPressReels = useCallback(() => onPressTab('Reels'), [onPressTab])
   const onPressNotifications = useCallback(
     () => onPressTab('Notifications'),
     [onPressTab],
@@ -221,6 +232,27 @@ export function BottomBar({navigation}: BottomTabBarProps) {
               isActive={isAtSearch}
               accessibilityRole="search"
               accessibilityLabel={l`Search`}
+              accessibilityHint=""
+            />
+            <Btn
+              testID="bottomBarReelsBtn"
+              isActive={isAtReels}
+              icon={
+                isAtReels ? (
+                  <PlayFilled
+                    width={iconWidth}
+                    style={[styles.ctrlIcon, t.atoms.text, styles.feedsIcon]}
+                  />
+                ) : (
+                  <Play
+                    width={iconWidth}
+                    style={[styles.ctrlIcon, t.atoms.text, styles.feedsIcon]}
+                  />
+                )
+              }
+              onPress={onPressReels}
+              accessibilityRole="tab"
+              accessibilityLabel={l`Reels`}
               accessibilityHint=""
             />
             <Btn

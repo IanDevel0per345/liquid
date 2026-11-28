@@ -97,6 +97,7 @@ export enum TabState {
 const SECONDARY_TAB_ROUTES: Record<string, string> = {
   Atmosphere: 'AtmosphereTab',
   Feeds: 'FeedsTab',
+  Reels: 'ReelsTab',
   Lists: 'ListsTab',
   Bookmarks: 'BookmarksTab',
   Settings: 'SettingsTab',

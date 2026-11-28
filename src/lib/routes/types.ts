@@ -115,6 +115,7 @@ export type CommonNavigatorParams = {
   NotificationsActivityList: {posts: string}
   LegacyNotificationSettings: undefined
   Feeds: undefined
+  Reels: undefined
   Start: {name: string; rkey: string}
   StarterPack: {name: string; rkey: string; new?: boolean}
   StarterPackShort: {code: string}
@@ -132,6 +133,7 @@ export type CommonNavigatorParams = {
 export type BottomTabNavigatorParams = {
   HomeTab: NavigatorScreenParams<HomeTabNavigatorParams> | undefined
   SearchTab: NavigatorScreenParams<SearchTabNavigatorParams> | undefined
+  ReelsTab: NavigatorScreenParams<CommonNavigatorParams> | undefined
   NotificationsTab:
     NavigatorScreenParams<NotificationsTabNavigatorParams> | undefined
   MyProfileTab: NavigatorScreenParams<MyProfileTabNavigatorParams> | undefined

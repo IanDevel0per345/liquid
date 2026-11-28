@@ -90,6 +90,10 @@ import {
 } from '#/components/icons/Message'
 import {PlusLarge_Stroke2_Corner0_Rounded as PlusIcon} from '#/components/icons/Plus'
 import {
+  Play_Filled_Corner0_Rounded as PlayFilledIcon,
+  Play_Stroke2_Corner0_Rounded as PlayIcon,
+} from '#/components/icons/Play'
+import {
   SettingsGear2_Filled_Corner0_Rounded as SettingsFilledIcon,
   SettingsGear2_Stroke2_Corner0_Rounded as SettingsIcon,
 } from '#/components/icons/Settings'
@@ -126,6 +130,7 @@ const NAV_ITEM_TO_TAB: Partial<
   profile: 'MyProfile',
   atmosphere: 'Atmosphere',
   feeds: 'Feeds',
+  reels: 'Reels',
   lists: 'Lists',
   saved: 'Bookmarks',
   settings: 'Settings',
@@ -747,6 +752,14 @@ export function DesktopLeftNav({
               inactive: MagnifyingGlassIcon,
               active: MagnifyingGlassFilledIcon,
             }}
+          />
+          <NavItem
+            label={l`Reels`}
+            href="/reels"
+            navItem="reels"
+            onNavigateTab={onNavigateTab}
+            minimal={leftNavMinimal}
+            icons={{inactive: PlayIcon, active: PlayFilledIcon}}
           />
           <NavItem
             label={l`Notifications`}

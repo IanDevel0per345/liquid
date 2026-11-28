@@ -201,6 +201,7 @@ export type Events = {
       | 'notifications'
       | 'profile'
       | 'feeds'
+      | 'reels'
       | 'lists'
       | 'saved'
       | 'settings'

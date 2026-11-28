@@ -1,7 +1,7 @@
 import {type Events} from '#/analytics/metrics/types'
 
 export type SharedNavTab =
-  'Home' | 'Search' | 'Messages' | 'Notifications' | 'MyProfile'
+  'Home' | 'Search' | 'Messages' | 'Notifications' | 'MyProfile' | 'Reels'
 
 export type SidebarTab =
   SharedNavTab | 'Atmosphere' | 'Feeds' | 'Lists' | 'Bookmarks' | 'Settings'
@@ -15,4 +15,5 @@ export const TAB_TO_NAV_ITEM: Record<
   Messages: 'chat',
   Notifications: 'notifications',
   MyProfile: 'profile',
+  Reels: 'reels',
 }

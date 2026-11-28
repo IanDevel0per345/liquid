@@ -70,6 +70,7 @@ import {CommunityGuidelinesScreen} from '#/view/screens/CommunityGuidelines'
 import {CopyrightPolicyScreen} from '#/view/screens/CopyrightPolicy'
 import {DebugModScreen} from '#/view/screens/DebugMod'
 import {FeedsScreen} from '#/view/screens/Feeds'
+import {ReelsScreen} from '#/screens/Reels'
 import {ListsScreen} from '#/view/screens/Lists'
 import {ModerationBlockedAccounts} from '#/view/screens/ModerationBlockedAccounts'
 import {ModerationModlistsScreen} from '#/view/screens/ModerationModlists'
@@ -596,6 +597,11 @@ function commonScreens(Stack: typeof Flat, unreadCountLabel?: string) {
         options={{title: title(msg`Feeds`)}}
       />
       <Stack.Screen
+        name="Reels"
+        getComponent={() => ReelsScreen}
+        options={{title: title(msg`Reels`)}}
+      />
+      <Stack.Screen
         name="StarterPack"
         getComponent={() => StarterPackScreen}
         options={{title: title(msg`Starter Pack`)}}
@@ -686,6 +692,7 @@ function TabsNavigator({
         getComponent={() => AtmosphereTabNavigator}
       />
       <Tab.Screen name="FeedsTab" getComponent={() => FeedsTabNavigator} />
+      <Tab.Screen name="ReelsTab" getComponent={() => ReelsTabNavigator} />
       <Tab.Screen name="ListsTab" getComponent={() => ListsTabNavigator} />
       <Tab.Screen
         name="BookmarksTab"
@@ -720,6 +727,10 @@ function AtmosphereTabNavigator() {
 
 function FeedsTabNavigator() {
   return <SecondaryTabNavigator initialRouteName="Feeds" />
+}
+
+function ReelsTabNavigator() {
+  return <SecondaryTabNavigator initialRouteName="Reels" />
 }
 
 function ListsTabNavigator() {

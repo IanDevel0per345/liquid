@@ -10,6 +10,7 @@ export function useNavigationTabState() {
       isAtSearch: currentRoute === 'Search',
       isAtAtmosphere: currentRoute === 'Atmosphere',
       isAtFeeds: currentRoute === 'Feeds',
+      isAtReels: currentRoute === 'Reels',
       isAtLists: currentRoute === 'Lists',
       isAtBookmarks: currentRoute === 'Bookmarks',
       isAtSettings: currentRoute === 'Settings',

@@ -9,6 +9,7 @@ export function useNavigationTabState() {
       isAtSearch: getTabState(state, 'Search') !== TabState.Outside,
       isAtAtmosphere: getTabState(state, 'Atmosphere') !== TabState.Outside,
       isAtFeeds: getTabState(state, 'Feeds') !== TabState.Outside,
+      isAtReels: getTabState(state, 'Reels') !== TabState.Outside,
       isAtLists: getTabState(state, 'Lists') !== TabState.Outside,
       isAtBookmarks: getTabState(state, 'Bookmarks') !== TabState.Outside,
       isAtSettings: getTabState(state, 'Settings') !== TabState.Outside,
@@ -23,6 +24,7 @@ export function useNavigationTabState() {
       !res.isAtSearch &&
       !res.isAtAtmosphere &&
       !res.isAtFeeds &&
+      !res.isAtReels &&
       !res.isAtLists &&
       !res.isAtNotifications &&
       !res.isAtBookmarks &&

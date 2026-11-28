@@ -17,7 +17,7 @@ export function getLocalizedFeedName(feed: FeedNameSource, i18n: I18n): string {
     return i18n._(msg({message: 'Following', context: 'feed-name'}))
   }
   if (feed.uri === DISCOVER_FEED_URI) {
-    return i18n._(msg({message: 'For you', context: 'feed-name'}))
+    return i18n._(msg({message: 'Posts', context: 'feed-name'}))
   }
   if (feed.uri === VIDEO_FEED_URI) {
     return i18n._(msg({message: 'Reels', context: 'feed-name'}))

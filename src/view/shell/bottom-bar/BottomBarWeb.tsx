@@ -44,13 +44,18 @@ import {
   Message_Stroke2_Corner0_Rounded as Message,
   Message_Stroke2_Corner0_Rounded_Filled as MessageFilled,
 } from '#/components/icons/Message'
+import {
+  Play_Filled_Corner0_Rounded as PlayFilled,
+  Play_Stroke2_Corner0_Rounded as Play,
+} from '#/components/icons/Play'
 import {Text} from '#/components/Typography'
 import {useAgeAssurance} from '#/ageAssurance'
 import {useAnalytics} from '#/analytics'
 import {isFollowingV2HomeDotEnabled} from '#/features/followingV2/eligibility'
 import {styles} from './BottomBarStyles'
 
-type NavItemValue = 'home' | 'search' | 'chat' | 'notifications' | 'profile'
+type NavItemValue =
+  'home' | 'search' | 'reels' | 'chat' | 'notifications' | 'profile'
 
 export function BottomBarWeb() {
   const {_} = useLingui()
@@ -132,6 +137,20 @@ export function BottomBarWeb() {
                       aria-hidden={true}
                       width={iconWidth + 2}
                       style={[styles.ctrlIcon, t.atoms.text, styles.searchIcon]}
+                    />
+                  </TabIconBounce>
+                )
+              }}
+            </NavItem>
+            <NavItem routeName="Reels" href="/reels" navItem="reels">
+              {({isActive}) => {
+                const Icon = isActive ? PlayFilled : Play
+                return (
+                  <TabIconBounce isActive={isActive}>
+                    <Icon
+                      aria-hidden={true}
+                      width={iconWidth}
+                      style={[styles.ctrlIcon, t.atoms.text, styles.feedsIcon]}
                     />
                   </TabIconBounce>
                 )
