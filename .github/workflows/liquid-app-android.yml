@@ -39,6 +39,8 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+      - name: Compile translation catalogs
+        run: pnpm intl:compile
 
       - name: Install Android SDK packages
         run: |
@@ -92,6 +94,8 @@ jobs:
         run: npm install -g pnpm@12.16.1
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+      - name: Compile translation catalogs
+        run: pnpm intl:compile
       - name: Typecheck, lint and test
         run: |
           pnpm typecheck
