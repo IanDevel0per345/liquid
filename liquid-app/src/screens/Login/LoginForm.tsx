@@ -5,6 +5,7 @@ import {Trans, useLingui} from '@lingui/react/macro'
 
 import {DEFAULT_SERVICE, HITSLOP_10} from '#/lib/constants'
 import {useRequestNotificationsPermission} from '#/lib/notifications/notifications'
+import {DEMO_LOGIN} from '#/lib/demoAccount/server'
 import {cleanError, isNetworkError} from '#/lib/strings/errors'
 import {createFullHandle} from '#/lib/strings/handles'
 import {checkAndFormatResetCode} from '#/lib/strings/password'
@@ -400,6 +401,26 @@ export const LoginForm = ({
               : undefined
           }
         />
+
+        {!isAuthFactorTokenNeeded && (
+          <Button
+            testID="useDemoAccountBtn"
+            label={l`Use the demo account`}
+            accessibilityHint={l`Fills in the demo username and password so you can look around without an account`}
+            style={[a.mt_md, a.self_start]}
+            hoverStyle={{opacity: 0.5}}
+            hitSlop={HITSLOP_10}
+            onPress={() => {
+              setIdentifier(DEMO_LOGIN.username)
+              setPassword(DEMO_LOGIN.password)
+              setError('')
+              setErrorField('none')
+            }}>
+            <ButtonText style={[a.underline]}>
+              <Trans>Just looking around? Use the demo account</Trans>
+            </ButtonText>
+          </Button>
+        )}
 
         {!isAuthFactorTokenNeeded && (
           <Button

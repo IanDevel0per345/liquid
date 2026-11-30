@@ -1,3 +1,4 @@
+import {handleDemoRequest} from '#/lib/demoAccount/server'
 import {emitNetworkConfirmed, emitNetworkLost} from '#/state/events'
 
 /*
@@ -13,6 +14,9 @@ const realFetch = globalThis.fetch
  */
 export const networkAwareFetch: typeof fetch = async (...args) => {
   try {
+    // Demo-account requests are answered locally; everything else goes out.
+    const demo = await handleDemoRequest(...args)
+    if (demo) return demo
     const res = await realFetch(...args)
     emitNetworkConfirmed()
     return res
