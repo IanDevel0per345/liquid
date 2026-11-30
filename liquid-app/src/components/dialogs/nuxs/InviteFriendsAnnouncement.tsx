@@ -107,8 +107,8 @@ function Announcement({
             <Image
               accessibilityIgnoresInvertColors
               source={require('../../../../assets/images/invite_friends_announcement_nux.webp')}
-              style={[a.w_full, {aspectRatio: 754 / 440}]}
-              alt={l`An illustration of the Liquid app with a paper airplane flying out of it, representing inviting friends`}
+              style={[a.w_full, {aspectRatio: 2}]}
+              alt={l`An illustration of two foxes sleeping together on a hill at sunset`}
             />
             <View
               style={[

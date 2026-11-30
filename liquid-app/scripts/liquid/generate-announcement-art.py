@@ -128,6 +128,7 @@ def group_chats(theme):
     return img.resize((1435, 962), Image.LANCZOS)
 
 
-save(invite(), 'assets/images/invite_friends_announcement_nux.webp')
+# The invite card banner (invite_friends_announcement_nux.webp) is now the
+# photo supplied by the owner, so it is no longer generated here.
 for theme in THEMES:
     save(group_chats(theme), f'assets/images/groupchats_announcement_{theme}.webp')
