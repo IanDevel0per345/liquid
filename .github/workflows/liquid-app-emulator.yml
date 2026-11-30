@@ -1,0 +1,101 @@
+name: Liquid app - Android emulator screenshots
+
+# Builds an x86_64 APK, runs it in an Android emulator on the GitHub runner,
+# signs in to the demo account and uploads screenshots of the real app.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - claude/ecc-skill-hmgivc
+    paths:
+      - 'liquid-app/**'
+      - '.github/workflows/liquid-app-emulator.yml'
+
+concurrency:
+  group: liquid-emulator-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  emulator:
+    name: Emulator screenshots
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Install pnpm
+        run: npm install -g pnpm@12.16.1
+
+      - name: Install dependencies
+        working-directory: liquid-app
+        run: pnpm install --frozen-lockfile
+
+      - name: Compile translation catalogs
+        working-directory: liquid-app
+        run: pnpm intl:compile
+
+      - name: Install Android SDK packages
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            "platforms;android-37.0" "build-tools;37.0.0" "ndk;27.1.12297006"
+
+      - name: Local Firebase config (no push notifications)
+        working-directory: liquid-app
+        run: |
+          cp google-services.json.example google-services.json
+          sed -i 's/"package_name": "[^"]*"/"package_name": "app.liquid.social"/' google-services.json
+
+      - name: Generate the native Android project
+        working-directory: liquid-app
+        env:
+          EAS_BUILD_PLATFORM: android
+          EXPO_NO_GIT_STATUS: '1'
+          EXPO_NO_TELEMETRY: '1'
+          CI: '1'
+        run: npx expo prebuild --platform android --clean --no-install
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build the x86_64 release APK
+        working-directory: liquid-app/android
+        env:
+          NODE_ENV: production
+          EXPO_NO_TELEMETRY: '1'
+        run: |
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon --console=plain
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Run the app in an emulator and take screenshots
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-boot-timeout: 900
+          script: bash liquid-app/scripts/liquid/emulator-capture.sh
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: liquid-emulator-screenshots
+          path: emulator-shots/
+          if-no-files-found: warn

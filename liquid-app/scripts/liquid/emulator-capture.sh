@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# Installs the APK on the running emulator, signs in to the demo account and
+# saves screenshots to emulator-shots/. Run by the emulator workflow.
+set -u
+APK="liquid-app/android/app/build/outputs/apk/release/app-release.apk"
+OUT="emulator-shots"
+TAP="python3 liquid-app/scripts/liquid/ui_tap.py"
+mkdir -p "$OUT"
+
+shot() { adb exec-out screencap -p > "$OUT/$1.png"; echo "shot $1"; }
+step() { echo "== $1"; }
+
+adb install -r "$APK"
+adb shell settings put global window_animation_scale 0
+adb shell settings put global transition_animation_scale 0
+adb shell settings put global animator_duration_scale 0
+adb shell cmd uimode night no
+
+step launch
+adb shell am start -n app.liquid.social/.MainActivity
+sleep 35
+shot 01-opening
+
+step sign-in
+$TAP "^Sign in$" --wait 60 || { shot 99-failed-sign-in; adb logcat -d | tail -80 > "$OUT/logcat.txt"; exit 0; }
+sleep 4
+shot 02-login-form
+$TAP "Just looking around" --wait 30
+sleep 2
+shot 03-demo-filled
+$TAP "^Sign in$" --last --wait 30
+sleep 30
+shot 04-home-light
+
+step reels
+$TAP "^Reels$" --wait 30
+sleep 25
+shot 05-reels-light
+
+step profile
+$TAP "^Profile$" --wait 30
+sleep 10
+shot 06-profile-light
+
+step settings-via-menu
+adb shell input keyevent KEYCODE_BACK
+sleep 2
+$TAP "^Home$" --wait 20 || true
+sleep 6
+
+step dark
+adb shell cmd uimode night yes
+sleep 10
+shot 07-home-dark
+$TAP "^Reels$" --wait 30 || true
+sleep 20
+shot 08-reels-dark
+
+adb logcat -d -s ReactNativeJS:V AndroidRuntime:E | tail -120 > "$OUT/logcat.txt" || true
+echo done
