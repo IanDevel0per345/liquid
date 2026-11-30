@@ -20,7 +20,9 @@ export const DEMO_LOGIN = {
 const DEMO_HOST = 'demo.liquid.invalid'
 const DEMO_DID = 'did:plc:liquiddemoaccount0000000'
 const DEMO_HANDLE = 'demo.liquid.social'
-const CID = 'bafyreiaxduxpwdpjgvve3klfs4flkwjwfqiurszw4o6jvjarpqqmeqwiza'
+const CID = 'bafyreihzzvalcnieismyr6cdw4dqbu2sd4mkioxx7lybklwmll2yryfrhu'
+/* Blobs use the raw codec. */
+const BLOB_CID = 'bafkreihzzvalcnieismyr6cdw4dqbu2sd4mkioxx7lybklwmll2yryfrhu'
 const NOW = Date.now()
 const B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'
 
@@ -303,7 +305,7 @@ function embedView(p: SamplePost): Json | undefined {
 function embedRecord(p: SamplePost): Json | undefined {
   const blob = {
     $type: 'blob',
-    ref: {$link: CID},
+    ref: {$link: BLOB_CID},
     mimeType: 'image/png',
     size: 1000,
   }
