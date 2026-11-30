@@ -19,6 +19,14 @@ on:
         description: 'Artifact id of the base APK (artifact liquid-android-apk of a successful APK run)'
         required: true
         default: '15410483155'
+      apk_source:
+        description: 'repacked = repack the base with the current JavaScript; base = run the base APK as it is (control run)'
+        required: true
+        default: 'repacked'
+        type: choice
+        options:
+          - repacked
+          - base
 
 permissions:
   contents: read
@@ -66,6 +74,7 @@ jobs:
           ls -la base
 
       - name: Local Firebase config (no push notifications)
+        if: ${{ inputs.apk_source != 'base' }}
         working-directory: liquid-app
         run: |
           cp google-services.json.example google-services.json
@@ -74,6 +83,7 @@ jobs:
       # The generated android/ project is only needed for its debug.keystore,
       # so the repacked APK carries the same signature as the base APK.
       - name: Generate the native project (keystore only, no Gradle)
+        if: ${{ inputs.apk_source != 'base' }}
         working-directory: liquid-app
         env:
           EAS_BUILD_PLATFORM: android
@@ -83,6 +93,7 @@ jobs:
         run: npx expo prebuild --platform android --clean --no-install
 
       - name: Repack the APK with the current JavaScript
+        if: ${{ inputs.apk_source != 'base' }}
         working-directory: liquid-app
         env:
           NODE_ENV: production
@@ -115,7 +126,7 @@ jobs:
       - name: Run the repacked app in an emulator and take screenshots
         uses: reactivecircus/android-emulator-runner@v2
         env:
-          LIQUID_APK: ${{ github.workspace }}/repacked.apk
+          LIQUID_APK: ${{ inputs.apk_source == 'base' && format('{0}/base/app-release.apk', github.workspace) || format('{0}/repacked.apk', github.workspace) }}
         with:
           api-level: 34
           target: google_apis

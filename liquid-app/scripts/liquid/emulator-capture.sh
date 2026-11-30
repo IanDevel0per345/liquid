@@ -15,6 +15,7 @@ adb install -r "$APK"
 
 # Only the lines that explain why the app did or did not start.
 dump_app_log() {
+  adb logcat -d -b crash > "$OUT/crash.txt" 2>&1 || true
   adb logcat -d 2>&1 | grep -E "FATAL|Fatal signal|AndroidRuntime|ReactNativeJS|app\.liquid\.social|native_bridge|ndk_translation|ANR in|isn't responding|dlopen failed" | tail -300 > "$OUT/app-log.txt" || true
 }
 adb shell settings put global window_animation_scale 0
@@ -27,6 +28,7 @@ adb shell am start -n app.liquid.social/.MainActivity
 sleep 35
 # A loaded emulator can show "Pixel Launcher isn't responding"; keep waiting.
 $TAP "^Wait$" --wait 4 || true
+dump_app_log
 shot 01-opening
 
 step legal-sheet
