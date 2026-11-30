@@ -21,6 +21,13 @@ adb shell am start -n app.liquid.social/.MainActivity
 sleep 35
 shot 01-opening
 
+step legal-sheet
+$TAP "Privacy Policy" --wait 30 || true
+sleep 4
+shot 01b-privacy-sheet
+adb shell input keyevent KEYCODE_BACK
+sleep 3
+
 step sign-in
 $TAP "Other Login Options" --wait 60 || { shot 99-failed-sign-in; adb logcat -d | tail -80 > "$OUT/logcat.txt"; exit 0; }
 sleep 4

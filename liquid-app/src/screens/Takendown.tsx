@@ -211,7 +211,7 @@ export function Takendown() {
                   Your account was found to be in violation of the{' '}
                   <SimpleInlineLinkText
                     label={_(msg`Liquid Social Terms of Service`)}
-                    to="https://bsky.social/about/support/tos"
+                    to="/support/tos"
                     style={[a.text_md, a.leading_snug]}>
                     Liquid Social Terms of Service
                   </SimpleInlineLinkText>

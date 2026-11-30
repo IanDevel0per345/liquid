@@ -22,8 +22,7 @@ export const BSKY_SERVICE_DID =
   process.env.EXPO_PUBLIC_LIQUID_PDS_DID || 'did:web:bsky.social'
 /** Unauthenticated read API for signed-out visitors. */
 export const PUBLIC_BSKY_SERVICE =
-  process.env.EXPO_PUBLIC_LIQUID_PUBLIC_API_URL ||
-  'https://public.api.bsky.app'
+  process.env.EXPO_PUBLIC_LIQUID_PUBLIC_API_URL || 'https://public.api.bsky.app'
 export const DEFAULT_SERVICE = BSKY_SERVICE
 const HELP_DESK_LANG = 'en-us'
 export const HELP_DESK_URL = `https://blueskyweb.zendesk.com/hc/${HELP_DESK_LANG}`
@@ -321,13 +320,18 @@ export const MOD_PROXY_SERVICE: Service = `${MOD_PROXY_DID || api.moderation.did
  */
 export const NOTIF_SERVICE: Service = `${BLUESKY_PROXY_DID}#bsky_notif`
 
-/** Base URL of the legal pages. Liquid publishes its own terms and policies. */
-const LEGAL_BASE_URL =
-  process.env.EXPO_PUBLIC_LIQUID_LEGAL_URL || 'https://bsky.social/about/support'
+/**
+ * Base of the legal pages. By default they are the in-app screens, which carry
+ * Liquid's own documents; set EXPO_PUBLIC_LIQUID_LEGAL_URL to point at a
+ * website that hosts them instead.
+ */
+const LEGAL_BASE_URL = process.env.EXPO_PUBLIC_LIQUID_LEGAL_URL || '/support'
 
 export const webLinks = {
   tos: `${LEGAL_BASE_URL}/tos`,
-  privacy: `${LEGAL_BASE_URL}/privacy-policy`,
+  privacy: process.env.EXPO_PUBLIC_LIQUID_LEGAL_URL
+    ? `${LEGAL_BASE_URL}/privacy-policy`
+    : '/support/privacy',
   community: `${LEGAL_BASE_URL}/community-guidelines`,
-  communityDeprecated: `${LEGAL_BASE_URL}/community-guidelines-deprecated`,
+  communityDeprecated: `${LEGAL_BASE_URL}/community-guidelines`,
 }

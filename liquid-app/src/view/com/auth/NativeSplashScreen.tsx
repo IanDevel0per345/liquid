@@ -7,11 +7,12 @@ import {msg} from '@lingui/core/macro'
 import {useLingui} from '@lingui/react'
 import {Trans} from '@lingui/react/macro'
 
-import {webLinks} from '#/lib/constants'
 import {useHaptics} from '#/lib/haptics'
+import {privacyPolicy, termsOfService} from '#/screens/Legal/documents'
+import {LegalDialog} from '#/screens/Legal/LegalDocument'
 import {atoms as a, useBreakpoints} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
-import {InlineLinkText} from '#/components/Link'
+import {useDialogControl} from '#/components/Dialog'
 import * as Toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
 
@@ -34,6 +35,8 @@ export function NativeSplashScreen({
   const {gtPhone} = useBreakpoints()
   const {_} = useLingui()
   const haptics = useHaptics()
+  const privacyControl = useDialogControl()
+  const termsControl = useDialogControl()
 
   return (
     <>
@@ -145,29 +148,32 @@ export function NativeSplashScreen({
             ]}>
             <Trans>
               By continuing I agree with the{' '}
-              <InlineLinkText
-                label={_(msg`Privacy Policy`)}
-                to={webLinks.privacy}
+              <Text
+                accessibilityRole="link"
+                onPress={() => privacyControl.open()}
                 style={{
                   color: 'rgba(255,255,255,0.7)',
                   textDecorationLine: 'underline',
                 }}>
                 Privacy Policy
-              </InlineLinkText>{' '}
+              </Text>{' '}
               and{' '}
-              <InlineLinkText
-                label={_(msg`Terms & Conditions`)}
-                to={webLinks.tos}
+              <Text
+                accessibilityRole="link"
+                onPress={() => termsControl.open()}
                 style={{
                   color: 'rgba(255,255,255,0.7)',
                   textDecorationLine: 'underline',
                 }}>
                 Terms&nbsp;&amp;&nbsp;Conditions
-              </InlineLinkText>
+              </Text>
             </Trans>
           </Text>
         </View>
       </Animated.View>
+
+      <LegalDialog control={privacyControl} doc={privacyPolicy} />
+      <LegalDialog control={termsControl} doc={termsOfService} />
     </>
   )
 }
