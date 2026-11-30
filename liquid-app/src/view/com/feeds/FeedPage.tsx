@@ -32,7 +32,10 @@ import {type ListMethods} from '#/view/com/util/List'
 import {LoadLatestBtn} from '#/view/com/util/load-latest/LoadLatestBtn'
 import {MainScrollProvider} from '#/view/com/util/MainScrollProvider'
 import {useBreakpoints, useTheme} from '#/alf'
-import {useHeaderOffset} from '#/components/hooks/useHeaderOffset'
+import {
+  HOME_NAV_BAR_HEIGHT,
+  useHeaderOffset,
+} from '#/components/hooks/useHeaderOffset'
 import {EditBig_Stroke2_Corner2_Rounded as EditBigIcon} from '#/components/icons/EditBig'
 import {useAnalytics} from '#/analytics'
 import {IS_NATIVE} from '#/env'
@@ -73,7 +76,7 @@ export function FeedPage({
   const queryClient = useQueryClient()
   const {openComposer} = useOpenComposer()
   const [isScrolledDown, setIsScrolledDown] = useState(false)
-  const headerOffset = useHeaderOffset()
+  const headerOffset = useHeaderOffset(HOME_NAV_BAR_HEIGHT)
   const feedFeedback = useFeedFeedback(feedInfo, hasSession, 'feed')
   const scrollElRef = useRef<ListMethods>(null)
   const [hasNew, setHasNew] = useState(false)

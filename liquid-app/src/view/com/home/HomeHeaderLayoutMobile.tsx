@@ -2,19 +2,15 @@ import {View} from 'react-native'
 import Animated from 'react-native-reanimated'
 import {useSafeAreaInsets} from 'react-native-safe-area-context'
 import {LinearGradient} from 'expo-linear-gradient'
-import {msg} from '@lingui/core/macro'
-import {useLingui} from '@lingui/react'
-import {useNavigation} from '@react-navigation/native'
+import {Trans, useLingui} from '@lingui/react/macro'
 
 import {HITSLOP_10} from '#/lib/constants'
 import {PressableScale} from '#/lib/custom-animations/PressableScale'
 import {useHaptics} from '#/lib/haptics'
-import {type NavigationProp} from '#/lib/routes/types'
-import {emitSoftReset} from '#/state/events'
+import {useOpenComposer} from '#/lib/hooks/useOpenComposer'
 import {useSession} from '#/state/session'
 import {useShellHeaderLayout} from '#/state/shell/shell-layout'
 import {useHomeHeaderTransform} from '#/view/com/util/MainScrollProvider'
-import {Logo} from '#/view/icons/Logo'
 import {
   atoms as a,
   useBreakpoints,
@@ -22,12 +18,13 @@ import {
   utils,
   type ViewStyleProp,
 } from '#/alf'
-import {ButtonIcon} from '#/components/Button'
-import {Hashtag_Stroke2_Corner0_Rounded as FeedsIcon} from '#/components/icons/Hashtag'
+import {EditBig_Stroke2_Corner2_Rounded as EditBigIcon} from '#/components/icons/EditBig'
+import {MagnifyingGlass_Stroke2_Corner0_Rounded as SearchIcon} from '#/components/icons/MagnifyingGlass'
 import * as Layout from '#/components/Layout'
 import {Link} from '#/components/Link'
+import {Text} from '#/components/Typography'
 import {useAnalytics} from '#/analytics'
-import {IS_DEV, IS_LIQUID_GLASS, IS_NATIVE} from '#/env'
+import {IS_LIQUID_GLASS, IS_NATIVE} from '#/env'
 
 export function HomeHeaderLayoutMobile({
   children,
@@ -36,14 +33,14 @@ export function HomeHeaderLayoutMobile({
   tabBarAnchor: React.ReactElement | null | undefined
 }) {
   const t = useTheme()
-  const {_} = useLingui()
+  const {t: l} = useLingui()
+  const {openComposer} = useOpenComposer()
   const ax = useAnalytics()
   const {onLayout} = useShellHeaderLayout()
   const insets = useSafeAreaInsets()
   const headerMinimalShellTransform = useHomeHeaderTransform()
   const {hasSession} = useSession()
   const haptics = useHaptics()
-  const {navigate} = useNavigation<NavigationProp>()
   const {gtMobile} = useBreakpoints()
 
   /*
@@ -75,50 +72,64 @@ export function HomeHeaderLayoutMobile({
           headerMinimalShellTransform,
         ]}
         onLayout={onLayout}>
-        <Layout.Header.Outer noBottomBorder>
-          <Layout.Header.Slot>
-            <Layout.Header.MenuButton />
-          </Layout.Header.Slot>
-
-          <View style={[a.flex_1, a.align_center]}>
+        <View
+          style={[
+            a.flex_row,
+            a.align_center,
+            a.gap_md,
+            a.px_lg,
+            a.pt_sm,
+            a.pb_sm,
+          ]}>
+          <Link
+            testID="homeSearchBar"
+            to="/search"
+            label={l`Search`}
+            hitSlop={HITSLOP_10}
+            style={[
+              a.flex_1,
+              a.flex_row,
+              a.align_center,
+              a.gap_md,
+              a.rounded_full,
+              a.px_xl,
+              t.atoms.bg_contrast_50,
+              {height: 54},
+            ]}
+            onPress={() => {
+              haptics.tap()
+              ax.metric('nav:click', {item: 'search', surface: 'topBar'})
+            }}>
+            <SearchIcon size="lg" style={[t.atoms.text]} />
+            <Text style={[a.text_lg, t.atoms.text]}>
+              <Trans>Search</Trans>
+            </Text>
+          </Link>
+          {hasSession && (
             <PressableScale
+              testID="homeComposeBtn"
               targetScale={0.9}
+              accessibilityRole="button"
+              accessibilityLabel={l`New post`}
+              accessibilityHint=""
               onPress={() => {
-                if (IS_DEV) {
-                  navigate('Debug')
-                } else {
-                  haptics.tap()
-                  emitSoftReset()
-                }
-              }}>
-              <Logo width={30} />
+                haptics.tap()
+                openComposer({logContext: 'Fab'})
+              }}
+              style={[
+                a.align_center,
+                a.justify_center,
+                a.rounded_full,
+                {
+                  width: 54,
+                  height: 54,
+                  backgroundColor: t.palette.primary_500,
+                },
+              ]}>
+              <EditBigIcon size="lg" fill={t.atoms.text_inverted.color} />
             </PressableScale>
-          </View>
-
-          <Layout.Header.Slot>
-            {hasSession && (
-              <Link
-                testID="viewHeaderHomeFeedPrefsBtn"
-                to={{screen: 'Feeds'}}
-                hitSlop={HITSLOP_10}
-                label={_(msg`View your feeds and explore more`)}
-                size="small"
-                variant="ghost"
-                color="secondary"
-                shape="square"
-                onPress={() => {
-                  ax.metric('nav:click', {item: 'feeds', surface: 'topBar'})
-                }}
-                style={[
-                  a.justify_center,
-                  {marginRight: -Layout.BUTTON_VISUAL_ALIGNMENT_OFFSET},
-                  a.bg_transparent,
-                ]}>
-                <ButtonIcon icon={FeedsIcon} size="lg" />
-              </Link>
-            )}
-          </Layout.Header.Slot>
-        </Layout.Header.Outer>
+          )}
+        </View>
         {children}
       </Animated.View>
     </>

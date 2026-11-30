@@ -35,10 +35,6 @@ import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
 import {useDialogControl} from '#/components/Dialog'
 import {SwitchAccountDialog} from '#/components/dialogs/SwitchAccount'
-import {
-  Bell_Filled_Corner0_Rounded as BellFilled,
-  Bell_Stroke2_Corner0_Rounded as Bell,
-} from '#/components/icons/Bell'
 import {CircleCheck_Stroke2_Corner0_Rounded as CircleCheckIcon} from '#/components/icons/CircleCheck'
 import {
   HomeOpen_Filled_Corner0_Rounded as HomeFilled,
@@ -74,14 +70,8 @@ export function BottomBar({navigation}: BottomTabBarProps) {
   const ax = useAnalytics()
   const safeAreaInsets = useSafeAreaInsets()
   const {footerHeight} = useShellLayout()
-  const {
-    isAtHome,
-    isAtSearch,
-    isAtReels,
-    isAtNotifications,
-    isAtMyProfile,
-    isAtMessages,
-  } = useNavigationTabState()
+  const {isAtHome, isAtSearch, isAtReels, isAtMyProfile, isAtMessages} =
+    useNavigationTabState()
   const numUnreadNotifications = useUnreadNotifications()
   const numUnreadMessages = useUnreadMessageCount()
   const hasHomeBadge = useHomeBadge()
@@ -146,10 +136,6 @@ export function BottomBar({navigation}: BottomTabBarProps) {
   const onPressHome = useCallback(() => onPressTab('Home'), [onPressTab])
   const onPressSearch = useCallback(() => onPressTab('Search'), [onPressTab])
   const onPressReels = useCallback(() => onPressTab('Reels'), [onPressTab])
-  const onPressNotifications = useCallback(
-    () => onPressTab('Notifications'),
-    [onPressTab],
-  )
   const onPressProfile = useCallback(() => {
     onPressTab('MyProfile')
   }, [onPressTab])
@@ -298,38 +284,6 @@ export function BottomBar({navigation}: BottomTabBarProps) {
               }
             />
             <Btn
-              testID="bottomBarNotificationsBtn"
-              isActive={isAtNotifications}
-              icon={
-                isAtNotifications ? (
-                  <BellFilled
-                    width={iconWidth}
-                    style={[styles.ctrlIcon, t.atoms.text, styles.bellIcon]}
-                  />
-                ) : (
-                  <Bell
-                    width={iconWidth}
-                    style={[styles.ctrlIcon, t.atoms.text, styles.bellIcon]}
-                  />
-                )
-              }
-              onPress={onPressNotifications}
-              notificationCount={numUnreadNotifications}
-              accessible={true}
-              accessibilityRole="tab"
-              accessibilityLabel={l`Notifications`}
-              accessibilityHint={
-                numUnreadNotifications === ''
-                  ? ''
-                  : l({
-                      message: plural(numUnreadNotifications ?? 0, {
-                        one: '# unread item',
-                        other: '# unread items',
-                      }),
-                    })
-              }
-            />
-            <Btn
               testID="bottomBarProfileBtn"
               isActive={isAtMyProfile}
               icon={
@@ -360,6 +314,7 @@ export function BottomBar({navigation}: BottomTabBarProps) {
               }
               onPress={onPressProfile}
               onLongPress={onLongPressProfile}
+              notificationCount={numUnreadNotifications}
               accessibilityRole="tab"
               accessibilityLabel={l`Profile`}
               accessibilityHint=""

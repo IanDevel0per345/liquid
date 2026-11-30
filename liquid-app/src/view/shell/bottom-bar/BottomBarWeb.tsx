@@ -29,10 +29,6 @@ import {Button, ButtonText} from '#/components/Button'
 import {useDialogControl} from '#/components/Dialog'
 import {SwitchAccountDialog} from '#/components/dialogs/SwitchAccount'
 import {
-  Bell_Filled_Corner0_Rounded as BellFilled,
-  Bell_Stroke2_Corner0_Rounded as Bell,
-} from '#/components/icons/Bell'
-import {
   HomeOpen_Filled_Corner0_Rounded as HomeFilled,
   HomeOpen_Stoke2_Corner0_Rounded as Home,
 } from '#/components/icons/HomeOpen'
@@ -189,28 +185,6 @@ export function BottomBarWeb() {
                   }}
                 </NavItem>
                 <NavItem
-                  routeName="Notifications"
-                  href="/notifications"
-                  navItem="notifications"
-                  notificationCount={notificationCountStr}>
-                  {({isActive}) => {
-                    const Icon = isActive ? BellFilled : Bell
-                    return (
-                      <TabIconBounce isActive={isActive}>
-                        <Icon
-                          aria-hidden={true}
-                          width={iconWidth}
-                          style={[
-                            styles.ctrlIcon,
-                            t.atoms.text,
-                            styles.bellIcon,
-                          ]}
-                        />
-                      </TabIconBounce>
-                    )
-                  }}
-                </NavItem>
-                <NavItem
                   routeName="Profile"
                   href={
                     currentAccount
@@ -221,6 +195,7 @@ export function BottomBarWeb() {
                       : '/'
                   }
                   navItem="profile"
+                  notificationCount={notificationCountStr}
                   onLongPress={onLongPressProfile}>
                   {({isActive}) => (
                     <TabIconBounce isActive={isActive}>

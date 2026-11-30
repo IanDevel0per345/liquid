@@ -11,7 +11,10 @@ import {type UsePreferencesQueryResponse} from '#/state/queries/preferences'
 import {CenteredView} from '#/view/com/util/Views'
 import {atoms as a} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
-import {useHeaderOffset} from '#/components/hooks/useHeaderOffset'
+import {
+  HOME_NAV_BAR_HEIGHT,
+  useHeaderOffset,
+} from '#/components/hooks/useHeaderOffset'
 import {ListSparkle_Stroke2_Corner0_Rounded as ListSparkle} from '#/components/icons/ListSparkle'
 import {PlusLarge_Stroke2_Corner0_Rounded as Plus} from '#/components/icons/Plus'
 import {Link} from '#/components/Link'
@@ -23,7 +26,7 @@ export function NoFeedsPinned({
   preferences: UsePreferencesQueryResponse
 }) {
   const {_} = useLingui()
-  const headerOffset = useHeaderOffset()
+  const headerOffset = useHeaderOffset(HOME_NAV_BAR_HEIGHT)
   const {isPending, mutateAsync: overwriteSavedFeeds} =
     useOverwriteSavedFeedsMutation()
 

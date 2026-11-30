@@ -97,7 +97,7 @@ export function HomeScreen(props: Props) {
           <HomeScreenReady
             {...props}
             preferences={preferences}
-            pinnedFeedInfos={onlyForYou(pinnedFeedInfos)}
+            pinnedFeedInfos={pinnedFeedInfos}
           />
         </HomeHeaderModeProvider>
       </Layout.Screen>
@@ -111,16 +111,6 @@ export function HomeScreen(props: Props) {
       </Layout.Screen>
     )
   }
-}
-
-/**
- * Liquid has a single home feed. The Following timeline is dropped from the
- * pager and "For you" is the only page; when nothing else is pinned, the
- * original list is kept so the screen is never empty.
- */
-function onlyForYou(feeds: SavedFeedSourceInfo[]) {
-  const rest = feeds.filter(f => f.feedDescriptor !== 'following')
-  return rest.length ? rest : feeds
 }
 
 function HomeScreenReady({

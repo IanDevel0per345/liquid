@@ -24,6 +24,7 @@ import {clearStorage} from '#/state/persisted'
 import {useModerationOpts} from '#/state/preferences/moderation-opts'
 import {useDeleteActorDeclaration} from '#/state/queries/messages/actor-declaration'
 import {useModerationInboxUnreadCountQuery} from '#/state/queries/moderation-inbox'
+import {useUnreadNotifications} from '#/state/queries/notifications/unread'
 import {useProfileQuery, useProfilesQuery} from '#/state/queries/profile'
 import {
   type SessionAccount,
@@ -83,6 +84,7 @@ type Props = NativeStackScreenProps<CommonNavigatorParams, 'Settings'>
 export function SettingsScreen({}: Props) {
   const ax = useAnalytics()
   const {t: l} = useLingui()
+  const unreadNotifications = useUnreadNotifications()
   const unreadCountQuery = useModerationInboxUnreadCountQuery()
   const unreadCount = unreadCountQuery.data?.unreadCounts.total ?? 0
   const reducedMotion = useReducedMotion()
@@ -183,6 +185,18 @@ export function SettingsScreen({}: Props) {
             <AddAccountRow />
           )}
           <SettingsList.Divider />
+          <SettingsList.LinkItem
+            testID="settingsActivityBtn"
+            to="/notifications"
+            label={l`Activity: likes, replies, follows and mentions`}>
+            <SettingsList.ItemIcon icon={NotificationIcon} />
+            <SettingsList.ItemText>
+              <Trans>Activity</Trans>
+            </SettingsList.ItemText>
+            <SettingsList.BadgeCount
+              count={Number.parseInt(unreadNotifications, 10) || 0}
+            />
+          </SettingsList.LinkItem>
           <SettingsList.LinkItem to="/settings/account" label={l`Account`}>
             <SettingsList.ItemIcon icon={PersonIcon} />
             <SettingsList.ItemText>
@@ -216,10 +230,10 @@ export function SettingsScreen({}: Props) {
           </SettingsList.LinkItem>
           <SettingsList.LinkItem
             to="/settings/notifications"
-            label={l`Notifications`}>
+            label={l`Notification settings`}>
             <SettingsList.ItemIcon icon={NotificationIcon} />
             <SettingsList.ItemText>
-              <Trans>Notifications</Trans>
+              <Trans>Notification settings</Trans>
             </SettingsList.ItemText>
           </SettingsList.LinkItem>
           <SettingsList.LinkItem
