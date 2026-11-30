@@ -15,8 +15,11 @@ import {IS_E2E, IS_NATIVE, IS_WEB} from '#/env'
 import {InviteFriendsDialog} from '#/features/inviteFriends'
 import {createIsEnabledCheck} from './utils'
 
-/** Slight rounding of the card's top corners, shared by the sheet and the banner. */
-const CARD_CORNER_RADIUS = 8
+/**
+ * Rounding of the card's top corners (the sheet's own 20 dp radius). The
+ * banner uses the same value so the card and the picture round together.
+ */
+const CARD_CORNER_RADIUS = 20
 
 export const enabled = createIsEnabledCheck(() => {
   // Native-only feature (matches the rest of the invite-friends scope).
