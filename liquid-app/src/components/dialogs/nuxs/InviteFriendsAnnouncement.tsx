@@ -15,7 +15,7 @@ import {IS_E2E, IS_NATIVE, IS_WEB} from '#/env'
 import {InviteFriendsDialog} from '#/features/inviteFriends'
 import {createIsEnabledCheck} from './utils'
 
-const BANNER_BOTTOM_RADIUS = 24
+const BANNER_BOTTOM_RADIUS = 8
 
 export const enabled = createIsEnabledCheck(() => {
   // Native-only feature (matches the rest of the invite-friends scope).
