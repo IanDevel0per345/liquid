@@ -1,0 +1,108 @@
+name: Liquid app - Android APK and web build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - claude/ecc-skill-hmgivc
+    paths:
+      - 'liquid-app/**'
+      - '.github/workflows/liquid-app-android.yml'
+
+concurrency:
+  group: liquid-app-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: liquid-app
+
+jobs:
+  android:
+    name: Android APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Install pnpm
+        run: npm install -g pnpm@12.16.1
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Android SDK packages
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            "platforms;android-37.0" "build-tools;37.0.0" "ndk;27.1.12297006"
+
+      - name: Local Firebase config (no push notifications)
+        run: |
+          cp google-services.json.example google-services.json
+          sed -i 's/"package_name": "[^"]*"/"package_name": "app.liquid.social"/' google-services.json
+
+      - name: Generate the native Android project
+        env:
+          EAS_BUILD_PLATFORM: android
+          EXPO_NO_GIT_STATUS: '1'
+          EXPO_NO_TELEMETRY: '1'
+          CI: '1'
+        run: npx expo prebuild --platform android --clean --no-install
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
+
+      - name: Build the release APK (arm64-v8a)
+        working-directory: liquid-app/android
+        env:
+          NODE_ENV: production
+          EXPO_NO_TELEMETRY: '1'
+        run: |
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a --no-daemon --console=plain
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: liquid-android-apk
+          path: liquid-app/android/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+
+  web:
+    name: Web build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+      - name: Install pnpm
+        run: npm install -g pnpm@12.16.1
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Typecheck, lint and test
+        run: |
+          pnpm typecheck
+          pnpm lint
+          pnpm exec jest --ci --forceExit
+      - name: Export the web app
+        env:
+          EXPO_NO_TELEMETRY: '1'
+          CI: '1'
+        run: npx expo export --platform web
+      - uses: actions/upload-artifact@v4
+        with:
+          name: liquid-web
+          path: liquid-app/dist
