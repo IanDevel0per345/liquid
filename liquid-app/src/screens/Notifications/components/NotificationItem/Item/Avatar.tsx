@@ -145,7 +145,14 @@ export function Avatar({
                 backgroundColor: badgeColor,
               },
             ]}>
-            <Icon size="xs" fill={t.palette.white} />
+            <Icon
+              size="xs"
+              fill={
+                tone === 'follow'
+                  ? t.atoms.text_inverted.color
+                  : t.palette.white
+              }
+            />
           </View>
         </View>
       )}

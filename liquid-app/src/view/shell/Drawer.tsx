@@ -922,7 +922,7 @@ function MenuItem({
                       a.font_semi_bold,
                       {
                         fontVariant: ['tabular-nums'],
-                        color: t.palette.white,
+                        color: t.atoms.text_inverted.color,
                       },
                     ]}
                     numberOfLines={1}>

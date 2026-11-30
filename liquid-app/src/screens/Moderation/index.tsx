@@ -167,7 +167,10 @@ function SubItem({
               style={[
                 a.text_xs,
                 a.font_semi_bold,
-                {color: t.palette.white, fontVariant: ['tabular-nums']},
+                {
+                  color: t.atoms.text_inverted.color,
+                  fontVariant: ['tabular-nums'],
+                },
               ]}>
               {badge >= UNREAD_NOTIFICATION_CAP
                 ? l({

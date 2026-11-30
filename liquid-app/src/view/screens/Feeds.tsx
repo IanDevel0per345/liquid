@@ -541,7 +541,7 @@ export function FeedsScreen(_props: Props) {
         <FAB
           testID="composeFAB"
           onPress={onPressCompose}
-          icon={<EditBigIcon size="lg" fill={t.palette.white} />}
+          icon={<EditBigIcon size="lg" fill={t.atoms.text_inverted.color} />}
           accessibilityRole="button"
           accessibilityLabel={_(msg`New post`)}
           accessibilityHint=""
@@ -590,7 +590,7 @@ function FollowingFeed() {
                 height: 18,
               },
             ]}
-            fill={t.palette.white}
+            fill={t.atoms.text_inverted.color}
           />
         </View>
         <FeedCard.TitleAndByline

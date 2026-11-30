@@ -353,7 +353,13 @@ const NavItem: React.FC<{
               other: '# unread items',
             })}`,
           )}>
-          <Text style={styles.notificationCountLabel}>{notificationCount}</Text>
+          <Text
+            style={[
+              styles.notificationCountLabel,
+              {color: t.atoms.text_inverted.color},
+            ]}>
+            {notificationCount}
+          </Text>
         </View>
       ) : hasNew ? (
         <View

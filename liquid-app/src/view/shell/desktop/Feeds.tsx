@@ -212,7 +212,7 @@ function FeedItem({
           ]}>
           <FilterTimeline
             style={{width: 14, height: 14}}
-            fill={t.palette.white}
+            fill={t.atoms.text_inverted.color}
           />
         </View>
       ) : (

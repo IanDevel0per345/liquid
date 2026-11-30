@@ -421,7 +421,10 @@ function Btn({
             {backgroundColor: t.palette.primary_500},
           ]}>
           <Text
-            style={styles.notificationCountLabel}
+            style={[
+              styles.notificationCountLabel,
+              {color: t.atoms.text_inverted.color},
+            ]}
             maxFontSizeMultiplier={1.5}>
             {notificationCount}
           </Text>

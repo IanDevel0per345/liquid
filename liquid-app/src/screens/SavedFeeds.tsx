@@ -650,7 +650,7 @@ function FollowingFeedCard() {
               height: 22,
             },
           ]}
-          fill={t.palette.white}
+          fill={t.atoms.text_inverted.color}
         />
       </View>
       <View style={[a.flex_1, a.flex_row, a.gap_sm, a.align_center]}>
