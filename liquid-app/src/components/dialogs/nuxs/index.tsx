@@ -17,14 +17,8 @@ import {
 import {useProfileQuery} from '#/state/queries/profile'
 import {type SessionAccount, useSession} from '#/state/session'
 import {useOnboardingState} from '#/state/shell'
-import {
-  enabled as isGroupChatsAnnouncementEnabled,
-  GroupChatsAnnouncement,
-} from '#/components/dialogs/nuxs/GroupChatsAnnouncement'
-import {
-  enabled as isInviteFriendsAnnouncementEnabled,
-  InviteFriendsAnnouncement,
-} from '#/components/dialogs/nuxs/InviteFriendsAnnouncement'
+import {GroupChatsAnnouncement} from '#/components/dialogs/nuxs/GroupChatsAnnouncement'
+import {InviteFriendsAnnouncement} from '#/components/dialogs/nuxs/InviteFriendsAnnouncement'
 import {isSnoozed, snooze, unsnooze} from '#/components/dialogs/nuxs/snoozing'
 import {type EnabledCheckProps} from '#/components/dialogs/nuxs/utils'
 import {useAnalytics} from '#/analytics'
@@ -36,19 +30,15 @@ type Context = {
   dismissActiveNux: () => void
 }
 
+/**
+ * Liquid has no product announcements yet. The Bluesky ones that shipped with
+ * the base app (group chats, invite friends) carry Bluesky artwork, so none is
+ * queued; add an entry here when Liquid has one of its own.
+ */
 const queuedNuxs: {
   id: Nux
   enabled?: (props: EnabledCheckProps) => boolean
-}[] = [
-  {
-    id: Nux.GroupChatsAnnouncement,
-    enabled: isGroupChatsAnnouncementEnabled,
-  },
-  {
-    id: Nux.InviteFriendsAnnouncement,
-    enabled: isInviteFriendsAnnouncementEnabled,
-  },
-]
+}[] = []
 
 const Context = createContext<Context>({
   activeNux: undefined,

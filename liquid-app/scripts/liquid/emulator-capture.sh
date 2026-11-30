@@ -29,7 +29,10 @@ $TAP "Just looking around" --wait 30
 sleep 2
 shot 03-demo-filled
 $TAP "^Sign in$" --last --wait 30
-sleep 30
+sleep 25
+# Android asks for notification permission right after sign-in.
+$TAP "Don.t allow" --wait 25 || true
+sleep 6
 shot 04-home-light
 
 step reels
