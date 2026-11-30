@@ -15,6 +15,8 @@ import {IS_E2E, IS_NATIVE, IS_WEB} from '#/env'
 import {InviteFriendsDialog} from '#/features/inviteFriends'
 import {createIsEnabledCheck} from './utils'
 
+const BANNER_BOTTOM_RADIUS = 24
+
 export const enabled = createIsEnabledCheck(() => {
   // Native-only feature (matches the rest of the invite-friends scope).
   // Skipped in E2E to keep tests deterministic.
@@ -82,7 +84,7 @@ function Announcement({
       <Dialog.Outer
         control={control}
         onClose={onClose}
-        nativeOptions={{preventExpansion: true}}>
+        nativeOptions={{preventExpansion: true, cornerRadius: 0}}>
         <Dialog.Handle fill={t.palette.primary_400} />
 
         <Dialog.ScrollableInner
@@ -96,9 +98,10 @@ function Announcement({
               a.w_full,
               a.relative,
               a.overflow_hidden,
+              /* Straight at the top (flush with the sheet), rounded at the bottom. */
               {
-                borderTopLeftRadius: a.rounded_md.borderRadius,
-                borderTopRightRadius: a.rounded_md.borderRadius,
+                borderBottomLeftRadius: BANNER_BOTTOM_RADIUS,
+                borderBottomRightRadius: BANNER_BOTTOM_RADIUS,
               },
             ]}>
             <Image
