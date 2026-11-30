@@ -6,11 +6,9 @@ import {Trans, useLingui} from '@lingui/react/macro'
 import {useCallOnce} from '#/lib/once'
 import {Nux} from '#/state/queries/nuxs'
 import {atoms as a, useTheme, web} from '#/alf'
-import {themes} from '#/alf/themes'
 import {Button, ButtonText} from '#/components/Button'
 import * as Dialog from '#/components/Dialog'
 import {useNuxDialogContext} from '#/components/dialogs/nuxs'
-import {Sparkle_Stroke2_Corner0_Rounded as SparkleIcon} from '#/components/icons/Sparkle'
 import {Text} from '#/components/Typography'
 import {useAnalytics} from '#/analytics'
 import {IS_E2E, IS_NATIVE, IS_WEB} from '#/env'
@@ -103,33 +101,12 @@ function Announcement({
                 borderTopRightRadius: a.rounded_md.borderRadius,
               },
             ]}>
-            {/* The image is the full header background; the tag sits on top of it. */}
             <Image
               accessibilityIgnoresInvertColors
               source={require('../../../../assets/images/invite_friends_announcement_nux.webp')}
               style={[a.w_full, {aspectRatio: 2}]}
               alt={l`An illustration of two foxes sleeping together on a hill at sunset`}
             />
-            <View
-              style={[
-                a.absolute,
-                a.align_center,
-                {top: 0, left: 0, right: 0, paddingTop: IS_WEB ? 24 : 20},
-              ]}>
-              {/* Pinned to the light palette: the header illustration has a
-                  fixed light background, so the tag must stay dark in any
-                  theme to remain legible. */}
-              <View style={[a.flex_row, a.align_center, a.gap_xs]}>
-                <SparkleIcon fill={themes.lightPalette.primary_800} size="sm" />
-                <Text
-                  style={[
-                    a.font_semi_bold,
-                    {color: themes.lightPalette.primary_800},
-                  ]}>
-                  <Trans>New Feature</Trans>
-                </Text>
-              </View>
-            </View>
           </View>
           <View style={[a.align_center, a.px_xl, a.pt_xl, a.gap_2xl, a.pb_sm]}>
             <View style={[a.gap_sm, a.align_center]}>
