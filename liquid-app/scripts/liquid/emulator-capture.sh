@@ -51,9 +51,21 @@ sleep 25
 $TAP "Don.t allow" --wait 25 || true
 sleep 6
 # The "Invite your friends" card opens a few seconds after the Home loads.
-$TAP "^Cancel$" --wait 30 || true
+# Photograph it first, then dismiss it.
+if $TAP "^Cancel$" --wait 30 --dry; then
+  sleep 2
+  shot 04a-invite-card
+fi
+$TAP "^Cancel$" --wait 5 || true
 sleep 3
 shot 04-home-light
+
+step drawer
+$TAP "Open drawer menu" --wait 20 || true
+sleep 3
+shot 04b-drawer-light
+adb shell input keyevent KEYCODE_BACK
+sleep 2
 
 step reels
 $TAP "^Reels$" --wait 30
@@ -76,6 +88,11 @@ adb shell cmd uimode night yes
 sleep 10
 $TAP "^Cancel$" --wait 5 || true
 shot 07-home-dark
+$TAP "Open drawer menu" --wait 15 || true
+sleep 3
+shot 07b-drawer-dark
+adb shell input keyevent KEYCODE_BACK
+sleep 2
 $TAP "^Reels$" --wait 30 || true
 sleep 20
 shot 08-reels-dark

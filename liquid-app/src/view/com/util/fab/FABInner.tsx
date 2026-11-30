@@ -86,15 +86,16 @@ export function FABInner({testID, icon, onPress, style, ...props}: FABProps) {
 }
 
 const styles = StyleSheet.create({
+  // Rounded squares instead of circles, so the buttons do not look like X's.
   sizeRegular: {
     width: 56,
     height: 56,
-    borderRadius: 30,
+    borderRadius: 18,
   },
   sizeLarge: {
     width: 70,
     height: 70,
-    borderRadius: 35,
+    borderRadius: 22,
   },
   outer: {
     // @ts-expect-error web-only

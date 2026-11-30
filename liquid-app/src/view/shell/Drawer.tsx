@@ -519,7 +519,9 @@ let DrawerFooter = ({
         a.flex_row,
         a.gap_sm,
         a.flex_wrap,
-        a.pl_xl,
+        // Feedback on the left, Help in the right corner.
+        a.justify_between,
+        a.px_xl,
         a.pt_md,
         {
           paddingBottom: Math.max(

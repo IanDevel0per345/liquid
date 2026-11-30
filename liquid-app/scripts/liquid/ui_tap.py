@@ -45,6 +45,10 @@ def main():
         clickable_hits = [h for h in hits if h[0]] or hits
         if clickable_hits:
             _, x, y, label = clickable_hits[-1 if last else 0]
+            if '--dry' in sys.argv:
+                # Only wait until the element is on screen (used to take a photo first).
+                print(f'found "{label}" at {x},{y}')
+                return 0
             print(f'tap "{label}" at {x},{y}')
             adb('shell', 'input', 'tap', str(x), str(y))
             return 0
