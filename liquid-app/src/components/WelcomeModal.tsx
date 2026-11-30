@@ -1,6 +1,6 @@
 import {useEffect, useEffectEvent, useState} from 'react'
 import {Pressable, View} from 'react-native'
-import {LinearGradient} from 'expo-linear-gradient'
+import {ImageBackground} from 'expo-image'
 import {Trans, useLingui} from '@lingui/react/macro'
 import * as FocusGuards from '@radix-ui/react-focus-guards'
 import * as FocusScope from '@radix-ui/react-focus-scope'
@@ -90,10 +90,19 @@ export function WelcomeModal({control}: WelcomeModalProps) {
             a.overflow_hidden,
             a.zoom_in,
           ])}>
-          <LinearGradient
-            colors={['#2A2A2F', '#0A0A0B', '#000000']}
-            locations={[0, 0.55, 1]}
-            style={[a.flex_1, a.justify_center]}>
+          <ImageBackground
+            source={require('../../assets/images/liquid-opening.jpg')}
+            style={[a.flex_1, a.justify_center]}
+            contentFit="cover">
+            {/* Dark veil so the white text stays legible over the illustration. */}
+            <View
+              pointerEvents="none"
+              style={[
+                a.absolute,
+                a.inset_0,
+                {backgroundColor: 'rgba(0,0,0,0.55)'},
+              ]}
+            />
             <View style={[a.gap_2xl, a.align_center, a.p_4xl]}>
               <View
                 style={[
@@ -184,7 +193,7 @@ export function WelcomeModal({control}: WelcomeModalProps) {
                     style={[
                       a.text_md,
                       a.text_center,
-                      {color: '#A1A1AA', lineHeight: 24},
+                      {color: '#E4E4E7', lineHeight: 24},
                     ]}>
                     <Trans>Already have an account?</Trans>{' '}
                     <Pressable
@@ -239,7 +248,7 @@ export function WelcomeModal({control}: WelcomeModalProps) {
                 />
               )}
             </Button>
-          </LinearGradient>
+          </ImageBackground>
         </View>
       </FocusScope.FocusScope>
     </View>
