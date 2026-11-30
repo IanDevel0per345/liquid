@@ -19,9 +19,11 @@ dump_app_log() {
   adb logcat -d -s ReactNativeJS:V ReactNative:V ReactNativeBlob:V Hermes:V > "$OUT/rn-log.txt" 2>&1 || true
   adb logcat -d 2>&1 | grep -v AccessibilityNodeInfoDumper | grep -E "FATAL|Fatal signal|AndroidRuntime|ReactNativeJS|app\.liquid\.social|native_bridge|ndk_translation|ANR in|isn't responding|dlopen failed" | tail -300 > "$OUT/app-log.txt" || true
 }
-adb shell settings put global window_animation_scale 0
-adb shell settings put global transition_animation_scale 0
-adb shell settings put global animator_duration_scale 0
+# Keep real animations: with the scale at 0 the app's enter animations can
+# leave a screen blank, and the screenshots then show white pages.
+adb shell settings put global window_animation_scale 1.0
+adb shell settings put global transition_animation_scale 1.0
+adb shell settings put global animator_duration_scale 1.0
 adb shell cmd uimode night no
 
 step launch
@@ -44,7 +46,11 @@ sleep 3
 
 step sign-in
 $TAP "Other Login Options" --wait 60 || { shot 99-failed-sign-in; dump_app_log; adb logcat -d | tail -80 > "$OUT/logcat.txt"; exit 0; }
-sleep 4
+# The emulator is slow: wait until the form is really on screen.
+$TAP "Just looking around" --wait 90 --dry || true
+sleep 3
+adb shell uiautomator dump /sdcard/ui-login.xml > /dev/null 2>&1 || true
+adb pull /sdcard/ui-login.xml "$OUT/ui-login.xml" > /dev/null 2>&1 || true
 shot 02-login-form
 $TAP "Just looking around" --wait 30
 sleep 2
