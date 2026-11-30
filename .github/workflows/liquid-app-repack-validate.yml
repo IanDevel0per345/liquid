@@ -5,8 +5,14 @@ name: Liquid app - repack and validate (no native build)
 # an Android emulator and uploads screenshots. Gradle and Maven Central are
 # never used here: the native side comes from the base APK unchanged.
 #
-# Run it by hand. Pushes do not trigger it.
+# Run it by hand. Only a push that edits this file also starts it (that is how
+# GitHub learns about a workflow that lives on a branch); app code pushes do not.
 on:
+  push:
+    branches:
+      - claude/ecc-skill-hmgivc
+    paths:
+      - '.github/workflows/liquid-app-repack-validate.yml'
   workflow_dispatch:
     inputs:
       base_artifact_id:
@@ -55,7 +61,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api "repos/${{ github.repository }}/actions/artifacts/${{ inputs.base_artifact_id }}/zip" > base.zip
+          gh api "repos/${{ github.repository }}/actions/artifacts/${{ inputs.base_artifact_id || '15410483155' }}/zip" > base.zip
           unzip -o base.zip -d base
           ls -la base
 
