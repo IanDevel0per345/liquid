@@ -17,7 +17,7 @@ Base: `bluesky-social/social-app` at commit `bdeb25e`.
   full-screen vertical video interface (`src/screens/Reels`,
   `src/components/ReelsFeed`): one video per screen, paging scroll, autoplay of
   the visible video, mute, like, comment, repost, share, author and caption,
-  content-warning handling, "Following" and "For you" feeds.
+  content-warning handling and a single "For you" feed.
 - Posts remain the microblog home feed; the Home "Discover" tab is "For you".
 - Both areas share accounts, profiles, notifications and the social graph.
 - Navigation: Reels tab in the mobile bottom bar, web bottom bar, left rail

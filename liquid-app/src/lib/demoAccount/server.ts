@@ -619,7 +619,7 @@ export async function handleDemoRequest(
 ): Promise<Response | undefined> {
   let req: Request
   try {
-    req = new Request(input as RequestInfo, init)
+    req = new Request(input, init)
   } catch {
     return undefined
   }
@@ -636,7 +636,7 @@ export async function handleDemoRequest(
     } catch {
       return undefined
     }
-    const id = String(body.identifier ?? '')
+    const id = (typeof body.identifier === 'string' ? body.identifier : '')
       .trim()
       .toLowerCase()
       .replace(/^@/, '')

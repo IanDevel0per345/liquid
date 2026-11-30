@@ -1,4 +1,5 @@
 import {useCallback, useMemo} from 'react'
+import {View} from 'react-native'
 import {useLingui} from '@lingui/react/macro'
 import {useNavigation} from '@react-navigation/native'
 
@@ -53,6 +54,18 @@ export function HomeHeader(
     },
     [items.length, onPressFeedsLink, onSelectProp, hasPinnedCustom],
   )
+
+  /*
+   * A single home feed needs no tab bar: the header is just the logo and the
+   * menu, with no feed name above the posts.
+   */
+  if (feeds.length === 1) {
+    return (
+      <HomeHeaderLayout tabBarAnchor={props.tabBarAnchor}>
+        <View />
+      </HomeHeaderLayout>
+    )
+  }
 
   return (
     <HomeHeaderLayout tabBarAnchor={props.tabBarAnchor}>

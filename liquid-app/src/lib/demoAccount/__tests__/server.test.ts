@@ -17,19 +17,21 @@ async function login() {
   return res
 }
 
-async function authed(nsid: string) {
-  const session = await (await login())!.json()
+type Timeline = {feed: {post: {embed?: {$type: string}}}[]}
+
+async function authed(nsid: string): Promise<Timeline> {
+  const session = (await (await login())!.json()) as {accessJwt: string}
   const res = await handleDemoRequest(`${PDS}/${nsid}`, {
     headers: {Authorization: `Bearer ${session.accessJwt}`},
   })
-  return res ? res.json() : undefined
+  return (await res!.json()) as Timeline
 }
 
 describe('demo account', () => {
   it('signs in with the demo credentials', async () => {
     const res = await login()
     expect(res?.status).toBe(200)
-    const session = await res!.json()
+    const session = (await res!.json()) as {handle: string}
     expect(session.handle).toBe('demo.liquid.social')
   })
 
@@ -63,9 +65,7 @@ describe('demo account', () => {
   it('serves a timeline with photos and videos', async () => {
     const data = await authed('app.bsky.feed.getTimeline')
     expect(data.feed.length).toBeGreaterThan(5)
-    const types = data.feed.map(
-      (item: {post: {embed?: {$type: string}}}) => item.post.embed?.$type,
-    )
+    const types = data.feed.map(item => item.post.embed?.$type)
     expect(types).toContain('app.bsky.embed.images#view')
     expect(types).toContain('app.bsky.embed.video#view')
   })
