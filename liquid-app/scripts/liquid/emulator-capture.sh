@@ -2,7 +2,7 @@
 # Installs the APK on the running emulator, signs in to the demo account and
 # saves screenshots to emulator-shots/. Run by the emulator workflow.
 set -u
-APK="liquid-app/android/app/build/outputs/apk/release/app-release.apk"
+APK="${LIQUID_APK:-liquid-app/android/app/build/outputs/apk/release/app-release.apk}"
 OUT="emulator-shots"
 TAP="python3 liquid-app/scripts/liquid/ui_tap.py"
 mkdir -p "$OUT"
@@ -40,6 +40,9 @@ sleep 25
 # Android asks for notification permission right after sign-in.
 $TAP "Don.t allow" --wait 25 || true
 sleep 6
+# The "Invite your friends" card opens a few seconds after the Home loads.
+$TAP "^Cancel$" --wait 30 || true
+sleep 3
 shot 04-home-light
 
 step reels

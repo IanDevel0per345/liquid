@@ -21,8 +21,9 @@ export const styles = StyleSheet.create({
   },
   notificationCount: {
     position: 'absolute',
-    left: '52%',
-    top: 8,
+    /* Sits on the top-right corner of the icon so the number never covers the avatar letter. */
+    left: '60%',
+    top: 3,
     paddingHorizontal: 5,
     paddingTop: 1,
     paddingBottom: 2,
