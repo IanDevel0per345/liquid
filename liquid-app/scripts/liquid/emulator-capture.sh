@@ -54,6 +54,7 @@ sleep 6
 step dark
 adb shell cmd uimode night yes
 sleep 10
+$TAP "^Cancel$" --wait 5 || true
 shot 07-home-dark
 $TAP "^Reels$" --wait 30 || true
 sleep 20

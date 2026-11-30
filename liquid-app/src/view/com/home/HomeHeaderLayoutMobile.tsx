@@ -5,10 +5,7 @@ import {LinearGradient} from 'expo-linear-gradient'
 import {Trans, useLingui} from '@lingui/react/macro'
 
 import {HITSLOP_10} from '#/lib/constants'
-import {PressableScale} from '#/lib/custom-animations/PressableScale'
 import {useHaptics} from '#/lib/haptics'
-import {useOpenComposer} from '#/lib/hooks/useOpenComposer'
-import {useSession} from '#/state/session'
 import {useShellHeaderLayout} from '#/state/shell/shell-layout'
 import {useHomeHeaderTransform} from '#/view/com/util/MainScrollProvider'
 import {
@@ -18,7 +15,6 @@ import {
   utils,
   type ViewStyleProp,
 } from '#/alf'
-import {EditBig_Stroke2_Corner2_Rounded as EditBigIcon} from '#/components/icons/EditBig'
 import {MagnifyingGlass_Stroke2_Corner0_Rounded as SearchIcon} from '#/components/icons/MagnifyingGlass'
 import * as Layout from '#/components/Layout'
 import {Link} from '#/components/Link'
@@ -34,12 +30,10 @@ export function HomeHeaderLayoutMobile({
 }) {
   const t = useTheme()
   const {t: l} = useLingui()
-  const {openComposer} = useOpenComposer()
   const ax = useAnalytics()
   const {onLayout} = useShellHeaderLayout()
   const insets = useSafeAreaInsets()
   const headerMinimalShellTransform = useHomeHeaderTransform()
-  const {hasSession} = useSession()
   const haptics = useHaptics()
   const {gtMobile} = useBreakpoints()
 
@@ -81,6 +75,7 @@ export function HomeHeaderLayoutMobile({
             a.pt_sm,
             a.pb_sm,
           ]}>
+          <Layout.Header.MenuButton />
           <Link
             testID="homeSearchBar"
             to="/search"
@@ -105,30 +100,6 @@ export function HomeHeaderLayoutMobile({
               <Trans>Search</Trans>
             </Text>
           </Link>
-          {hasSession && (
-            <PressableScale
-              testID="homeComposeBtn"
-              targetScale={0.9}
-              accessibilityRole="button"
-              accessibilityLabel={l`New post`}
-              accessibilityHint=""
-              onPress={() => {
-                haptics.tap()
-                openComposer({logContext: 'Fab'})
-              }}
-              style={[
-                a.align_center,
-                a.justify_center,
-                a.rounded_full,
-                {
-                  width: 54,
-                  height: 54,
-                  backgroundColor: t.palette.primary_500,
-                },
-              ]}>
-              <EditBigIcon size="lg" fill={t.atoms.text_inverted.color} />
-            </PressableScale>
-          )}
         </View>
         {children}
       </Animated.View>
