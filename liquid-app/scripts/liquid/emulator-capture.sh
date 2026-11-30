@@ -16,7 +16,8 @@ adb install -r "$APK"
 # Only the lines that explain why the app did or did not start.
 dump_app_log() {
   adb logcat -d -b crash > "$OUT/crash.txt" 2>&1 || true
-  adb logcat -d 2>&1 | grep -E "FATAL|Fatal signal|AndroidRuntime|ReactNativeJS|app\.liquid\.social|native_bridge|ndk_translation|ANR in|isn't responding|dlopen failed" | tail -300 > "$OUT/app-log.txt" || true
+  adb logcat -d -s ReactNativeJS:V ReactNative:V ReactNativeBlob:V Hermes:V > "$OUT/rn-log.txt" 2>&1 || true
+  adb logcat -d 2>&1 | grep -v AccessibilityNodeInfoDumper | grep -E "FATAL|Fatal signal|AndroidRuntime|ReactNativeJS|app\.liquid\.social|native_bridge|ndk_translation|ANR in|isn't responding|dlopen failed" | tail -300 > "$OUT/app-log.txt" || true
 }
 adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
@@ -29,6 +30,9 @@ sleep 35
 # A loaded emulator can show "Pixel Launcher isn't responding"; keep waiting.
 $TAP "^Wait$" --wait 4 || true
 dump_app_log
+# What the accessibility tree sees on the opening screen (to debug missing text).
+adb shell uiautomator dump /sdcard/ui-open.xml > /dev/null 2>&1 || true
+adb pull /sdcard/ui-open.xml "$OUT/ui-open.xml" > /dev/null 2>&1 || true
 shot 01-opening
 
 step legal-sheet
