@@ -176,9 +176,7 @@ function Footer() {
       <InlineLinkText
         label={_(msg`See jobs at Liquid`)}
         to="https://bsky.social/about/join">
-        <Trans comment="Link to a page with job openings at Liquid">
-          Jobs
-        </Trans>
+        <Trans comment="Link to a page with job openings at Liquid">Jobs</Trans>
       </InlineLinkText>
 
       <View style={a.flex_1} />
