@@ -607,3 +607,10 @@ combined patch. See `patches/react-native/README.md`.
 | Query hooks       | `src/state/queries/*.ts`                     |
 | Session state     | `src/state/session/index.tsx`                |
 | i18n setup        | `src/locale/i18n.ts`                         |
+
+## ECC (Everything Claude Code)
+
+ECC is installed in `.claude/` (skills, agents, commands, rules, hooks). For
+every task, check `.claude/skills/` and `.claude/rules/` for a matching ECC
+skill or rule and follow it, in addition to the project rules above. If ECC
+guidance conflicts with this file, this file wins.
