@@ -65,6 +65,12 @@ jobs:
           unzip -o base.zip -d base
           ls -la base
 
+      - name: Local Firebase config (no push notifications)
+        working-directory: liquid-app
+        run: |
+          cp google-services.json.example google-services.json
+          sed -i 's/"package_name": "[^"]*"/"package_name": "app.liquid.social"/' google-services.json
+
       # The generated android/ project is only needed for its debug.keystore,
       # so the repacked APK carries the same signature as the base APK.
       - name: Generate the native project (keystore only, no Gradle)
