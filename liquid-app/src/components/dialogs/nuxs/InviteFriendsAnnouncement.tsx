@@ -15,7 +15,8 @@ import {IS_E2E, IS_NATIVE, IS_WEB} from '#/env'
 import {InviteFriendsDialog} from '#/features/inviteFriends'
 import {createIsEnabledCheck} from './utils'
 
-const BANNER_BOTTOM_RADIUS = 8
+/** Slight rounding of the card's top corners, shared by the sheet and the banner. */
+const CARD_CORNER_RADIUS = 8
 
 export const enabled = createIsEnabledCheck(() => {
   // Native-only feature (matches the rest of the invite-friends scope).
@@ -84,7 +85,10 @@ function Announcement({
       <Dialog.Outer
         control={control}
         onClose={onClose}
-        nativeOptions={{preventExpansion: true, cornerRadius: 0}}>
+        nativeOptions={{
+          preventExpansion: true,
+          cornerRadius: CARD_CORNER_RADIUS,
+        }}>
         <Dialog.Handle fill={t.palette.primary_400} />
 
         <Dialog.ScrollableInner
@@ -98,10 +102,10 @@ function Announcement({
               a.w_full,
               a.relative,
               a.overflow_hidden,
-              /* Straight at the top (flush with the sheet), rounded at the bottom. */
+              /* Same slight radius as the sheet, so no dark wedge shows at the corners; the bottom edge stays straight. */
               {
-                borderBottomLeftRadius: BANNER_BOTTOM_RADIUS,
-                borderBottomRightRadius: BANNER_BOTTOM_RADIUS,
+                borderTopLeftRadius: CARD_CORNER_RADIUS,
+                borderTopRightRadius: CARD_CORNER_RADIUS,
               },
             ]}>
             <Image
